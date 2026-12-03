@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collection — HALDEN Architectural Sound &amp; Tactile Objects</title>
+  <meta name="description" content="Shop Halden's permanent catalog of cast-metal acoustic instruments, turntables, task lighting, and ceramic desk objects.">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="apple-touch-icon" href="halden-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="collection.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <script>(function(){try{if(localStorage.getItem("halden_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+</head>
+<body>
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="studio-cursor" id="studioCursor" aria-hidden="true"><span class="studio-cursor__label" id="cursorLabel"></span></div>
+
+  <div class="preloader" id="preloader" data-fast="true" aria-hidden="true">
+    <div class="preloader__stage">
+      <div class="preloader__orbital">
+        <span class="preloader__ring--outer"></span>
+        <span class="preloader__ring--inner"></span>
+        <div class="preloader__crest"><img class="preloader__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="48" height="48"></div>
+      </div>
+      <div class="preloader__bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="preloader__wordmark">Collection<span>.</span></div>
+      <div class="preloader__tagline">PERMANENT CATALOG — EDITION 04</div>
+      <div class="preloader__meter">
+        <div class="preloader__bar"><div class="preloader__progress" id="preloaderBar"></div></div>
+        <span class="preloader__count" id="preloaderCount">00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <div class="header-left">
+        <a href="index.html" class="brand-mark" aria-label="Halden Studio Home">
+          <img class="brand-mark__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="38" height="38">
+          <span>Halden<span class="brand-mark__dot"></span></span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="collection.html" class="is-active" aria-current="page">Collection</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">Menu</button>
+        <button class="icon-pill theme-toggle-btn" id="themeToggle" type="button" aria-pressed="false" title="Switch to Dark Mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg><span class="theme-label">Dark</span></button>
+        <button class="icon-pill" id="searchOpenBtn" type="button" aria-label="Search objects">Search</button>
+        <button class="icon-pill cart-trigger" id="cartOpenBtn" type="button" aria-label="Open shopping bag">Bag <span class="cart-badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================================================================
+         SECTION 1: Full-Bleed Architectural Collection Hero (Home Typography)
+         ================================================================== -->
+    <section class="page-hero collection-hero-fullbleed">
+      <div class="container page-hero__grid">
+        <div class="page-hero__copy hero-match-copy">
+          <div class="hero__meta-row">
+            <span class="edition-tag">Permanent Catalog — Edition 04</span>
+            <span class="font-mono" style="color: var(--ink-muted); font-size: var(--text-xs);">Copenhagen &amp; Kyoto</span>
+          </div>
+          <h1 class="page-hero__title">
+            <span class="line-mask"><span class="hero-line">Objects for</span></span>
+            <span class="line-mask"><span class="hero-line"><em>quiet</em> rooms.</span></span>
+          </h1>
+          <p class="page-hero__lead">
+            Small-batch production runs serialized at our Copenhagen and Kyoto workshops. Filter by category below, inspect studio photography, or configure your finish.
+          </p>
+          <div class="hero__cta-row">
+            <a href="#catalog-grid" class="btn btn-hero-green">Browse All 06 Objects <span aria-hidden="true">&rarr;</span></a>
+            <a href="contact.html" class="btn btn-outline">Contact Studio</a>
+          </div>
+        </div>
+
+        <div class="collection-hero__tag-wrap">
+          <span class="hud-chip hud-chip--dot">Edition 04 — Anodized Ivory &amp; Brass</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 2: Interactive Filterable Catalog (Live 3D + Unique Photos)
+         ================================================================== -->
+    <section class="collection-section container" id="catalog-grid" style="padding-top: 2rem;">
+      <div class="filter-bar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter objects by category">
+          <button class="filter-tab is-active" type="button" data-category="all">All Objects</button>
+          <button class="filter-tab" type="button" data-category="acoustics">Acoustics</button>
+          <button class="filter-tab" type="button" data-category="lighting">Lighting</button>
+          <button class="filter-tab" type="button" data-category="living">Living &amp; Desk</button>
+        </div>
+
+        <div class="filter-controls">
+          <span class="catalog-count" id="catalogCount">06 Objects</span>
+          <select class="sort-select" id="sortSelect" aria-label="Sort products">
+            <option value="featured">Sort: Curated Order</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Populated dynamically by store.js (m01, t02, c04 as live 3D cards; h01, l01, s02 with unique photography) -->
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 3: Interactive Brass Serial Plate Engraving Studio
+         ================================================================== -->
+    <section class="container band-pad reveal-up">
+      <div class="engrave-box">
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <span class="eyebrow">Atelier Personalization</span>
+          <h2 class="section-title" style="font-size: clamp(2rem, 3.2vw, 2.8rem);">Bespoke <em>brass</em> ledger stamp.</h2>
+          <p style="color: var(--ink-secondary); font-size: 0.94rem; line-height: 1.65;">
+            Complimentary micro-engraving on the rear C360 brass serial plate for every M-01 and T-02 order. Preview your studio dedication live.
+          </p>
+          <input id="engraveInput" type="text" maxlength="28" placeholder="Type studio or collector name..." style="padding: 0.85rem 1rem; border: 1px solid var(--line-strong); border-radius: var(--radius-xs); background: #faf7f2; font-family: var(--font-mono); font-size: 0.82rem;">
+        </div>
+
+        <div class="brass-plate">
+          <div class="brass-plate__serial">HALDEN STUDIO APS — REF. HLD-0428</div>
+          <div class="brass-plate__text" id="engravePreview">EDITION 04 — COPENHAGEN</div>
+          <div class="brass-plate__serial" style="margin-top: 0.85rem;">55.6761° N, 12.5683° E</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 4: Acoustic Specification Comparison Matrix
+         ================================================================== -->
+    <section class="band-paper band-pad reveal-up">
+      <div class="container">
+        <span class="eyebrow" style="margin-bottom: 0.85rem;">Technical Comparison</span>
+        <h2 class="section-title" style="margin-bottom: 2.25rem;">Compare <em>flagship</em> acoustics.</h2>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Architecture</th>
+                <th>Primary Materials</th>
+                <th>Ideal Room Size</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>M-01 Acoustic Monolith</strong></td>
+                <td>2 × 85W Class-AB Active</td>
+                <td>6061 Aluminum, Roman Travertine</td>
+                <td>15 – 55 m²</td>
+                <td class="font-mono">$1,280</td>
+              </tr>
+              <tr>
+                <td><strong>T-02 Belt-Drive Turntable</strong></td>
+                <td>Optical Servo 33/45 RPM</td>
+                <td>Smoked Walnut, Unlacquered Brass</td>
+                <td>Any Analog Setup</td>
+                <td class="font-mono">$1,640</td>
+              </tr>
+              <tr>
+                <td><strong>H-01 Planar Headphones</strong></td>
+                <td>98 mm Open-Back Planar</td>
+                <td>Olive Aluminum, Espresso Leather</td>
+                <td>Intimate Listening</td>
+                <td class="font-mono">$740</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 5: Packaging & White-Glove Courier (Atmospheric Band)
+         ================================================================== -->
+    <section class="band-dark band-pad collection-delivery-band">
+      <div class="container" style="position: relative; z-index: 2;">
+        <span class="eyebrow" style="color: var(--ink-on-dark-soft); margin-bottom: 0.85rem;">Delivery Standards</span>
+        <h2 class="section-title reveal-up">Arrives in molded <em>timber</em> &amp; pulp.</h2>
+
+        <div class="grid-3 reveal-stagger" style="margin-top: 2.5rem;">
+          <article class="info-card hover-photo-card" style="--card-bg: url('collection-cradle.jpg');">
+            <span class="font-mono hover-card__tag">01 / ZERO FOAM</span>
+            <h3 class="info-card__title">Molded Cellulose Cradles</h3>
+            <p class="info-card__copy">Every unit ships in custom-pressed recycled paper pulp and reusable cotton dust bags—zero expanded polystyrene.</p>
+          </article>
+          <article class="info-card hover-photo-card" style="--card-bg: url('collection-courier.jpg');">
+            <span class="font-mono hover-card__tag">02 / COURIER</span>
+            <h3 class="info-card__title">Insured Worldwide Dispatch</h3>
+            <p class="info-card__copy">Orders above $1,500 unlock complimentary white-glove courier delivery across Europe, North America, and Japan.</p>
+          </article>
+          <article class="info-card hover-photo-card" style="--card-bg: url('collection-hexkey.jpg');">
+            <span class="font-mono hover-card__tag">03 / TOOLS</span>
+            <h3 class="info-card__title">Included Service Hex Key</h3>
+            <p class="info-card__copy">A solid brass 3mm hex driver and printed schematic manual ship inside every presentation box.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 6: 30-Day Home Trial & Warranty (Sage Band)
+         ================================================================== -->
+    <section class="charter-section">
+      <div class="container charter-grid">
+        <div class="reveal-up">
+          <span class="eyebrow" style="color: rgba(242, 236, 226, 0.8);">Risk-Free Audition</span>
+          <h2 class="charter-title">Live with the sound for <em>thirty</em> days.</h2>
+          <p class="charter-copy">Acoustics belong to the room you inhabit. Listen in your own home for thirty days; if the balance isn't right for your space, we arrange complimentary return pickup.</p>
+        </div>
+        <div class="charter-metrics reveal-up">
+          <div class="charter-metric"><div class="charter-metric__val">30 days</div><div class="charter-metric__label">HOME LISTENING TRIAL</div></div>
+          <div class="charter-metric"><div class="charter-metric__val">5 yrs</div><div class="charter-metric__label">FULL HARDWARE WARRANTY</div></div>
+          <div class="charter-metric"><div class="charter-metric__val">HALDEN10</div><div class="charter-metric__label">10% ATELIER BAG CODE</div></div>
+          <div class="charter-metric"><div class="charter-metric__val">48 hrs</div><div class="charter-metric__label">WORKSHOP DISPATCH LEAD</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 7 (CTA): Open Bag & Proceed to Checkout
+         ================================================================== -->
+    <section class="container band-pad reveal-up">
+      <div class="about-cta-card collection-cta-card">
+        <div style="position: relative; z-index: 2;">
+          <span class="eyebrow" style="color: #ebbd83;">Atelier Checkout</span>
+          <h2 class="about-cta__title" style="color: #faf6ee; font-family: var(--font-serif); font-size: var(--text-2xl); line-height: 0.98; margin-block: 0.9rem 1.2rem;">
+            Ready to review <em>your bag</em>?
+          </h2>
+          <p style="color: rgba(244, 239, 230, 0.86); max-width: 44ch; line-height: 1.65;">Open your slide-over bag to apply code <strong>HALDEN10</strong> or view these objects inside inhabited rooms.</p>
+        </div>
+        <div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: flex-end;">
+          <button class="btn collection-cta-btn--primary" type="button" onclick="document.getElementById('cartOpenBtn').click()">Open Shopping Bag</button>
+          <a href="lookbook.html" class="btn collection-cta-btn--ghost">View Lookbook</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer & Overlays -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div><a href="index.html" class="footer-brand"><img class="footer-brand__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="46" height="46"><span>Halden<span style="color: var(--accent-terracotta);">.</span></span></a><p class="footer-copy">Architectural sound instruments and tactile objects crafted between Refshaleøen, Copenhagen and Nakagyo Ward, Kyoto.</p></div>
+        <div class="footer-col"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Studio</a></li><li><a href="engineering.html">Engineering</a></li><li><a href="collection.html">Collection</a></li></ul></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="lookbook.html">Lookbook</a></li><li><a href="contact.html">Contact</a></li><li><a href="about.html#cta-salon">Listening Rooms</a></li><li><a href="collection.html">3D Configurator</a></li></ul></div>
+        <div class="footer-col"><h4>Studio Dispatch</h4><p style="font-size: 0.86rem; color: var(--ink-on-dark-soft);">Use code <strong>HALDEN10</strong> at checkout.</p><form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="you@studio.com" aria-label="Email address" required><button type="submit">JOIN</button></form></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 HALDEN STUDIO APS — ALL RIGHTS RESERVED</span></div>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="drawer-head"><h2>Your Bag</h2><button class="close-btn" id="cartCloseBtn" type="button">&times;</button></div>
+    <div class="shipping-meter"><div class="shipping-meter__text" id="shippingText">Add $500 more for complimentary white-glove courier</div><div class="shipping-meter__track"><div class="shipping-meter__fill" id="shippingFill"></div></div></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <form class="promo-row" id="promoForm"><input type="text" id="promoInput" placeholder="Promo code (try HALDEN10)"><button type="submit">Apply</button></form>
+      <div class="cart-summary-line"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+      <div class="cart-summary-line" id="discountRow" style="display: none; color: var(--accent-terracotta);"><span>Studio Privilege (10%)</span><span id="cartDiscount">-$0</span></div>
+      <div class="cart-summary-line cart-summary-line--total"><span>Estimated Total</span><span id="cartTotal">$0</span></div>
+      <button class="btn btn-primary" id="checkoutOpenBtn" type="button" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  </aside>
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="product-modal__grid"><div class="product-modal__media"><img id="modalImg" src="" alt=""></div><div class="product-modal__body"><div><div class="modal-top-bar"><span class="eyebrow" id="modalCategory">Acoustics</span><button class="close-btn" id="modalCloseBtn" type="button">&times;</button></div><h2 class="product-modal__title" id="modalTitle" style="margin-top: 1rem;">Product</h2><div class="product-modal__price" id="modalPrice" style="margin-top: 0.4rem;">$0</div><p class="product-modal__desc" id="modalDesc" style="margin-top: 1rem;"></p><div style="margin-top: 1.25rem;"><span class="font-mono" style="color: var(--ink-muted);">Finish: <strong id="modalFinishLabel"></strong></span><div class="swatch-row" id="modalSwatches" style="margin-top: 0.6rem;"></div></div></div><div class="spec-table" id="modalSpecs"></div><button class="btn btn-primary" id="modalAddBtn" type="button" style="width: 100%;">Add to Bag</button></div></div>
+  </div>
+  <div class="modal checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout" aria-hidden="true">
+    <div class="modal-top-bar"><span class="eyebrow">Atelier Checkout</span><button class="close-btn" id="checkoutCloseBtn" type="button">&times;</button></div>
+    <div class="checkout-steps" id="checkoutSteps"><span class="is-current" data-step="1">01. Client Details</span><span data-step="2">02. Courier &amp; Payment</span><span data-step="3">03. Confirmation</span></div>
+    <div id="checkoutBody"></div>
+  </div>
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-input-wrap"><input type="search" id="searchInput" placeholder="Search speakers, brass lamps, travertine..." aria-label="Search catalog"><button class="close-btn" id="searchCloseBtn" type="button">&times;</button></div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display: flex; justify-content: space-between; align-items: center;"><span class="brand-mark" style="color: var(--ink-on-dark);"><img class="brand-mark__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="34" height="34" style="background: var(--bg-paper);"><span>Halden<span class="brand-mark__dot"></span></span></span><button class="close-btn" id="mobileCloseBtn" type="button" style="border-color: var(--line-on-dark); color: var(--ink-on-dark);">&times;</button></div>
+    <nav class="mobile-drawer__links" aria-label="Mobile navigation"><a href="index.html" class="mobile-link">Home</a><a href="about.html" class="mobile-link">About</a><a href="engineering.html" class="mobile-link">Engineering</a><a href="collection.html" class="mobile-link">Collection</a><a href="lookbook.html" class="mobile-link">Lookbook</a><a href="contact.html" class="mobile-link">Contact</a></nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast__dot"></span><span id="toastText">Confirmed</span></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="collection.js"></script>
+  <script defer src="theme.js"></script>
+</body>
+</html>

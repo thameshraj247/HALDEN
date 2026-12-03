@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — HALDEN Architectural Sound &amp; Tactile Objects</title>
+    <meta
+      name="description"
+      content="The story, dual ateliers, founding principles, craft process, and sustainability charter of Halden Studio."
+    />
+ 
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+    <link rel="apple-touch-icon" href="halden-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="about.css" />
+    <link rel="stylesheet" href="theme-dark.css" />
+    <script>(function(){try{if(localStorage.getItem("halden_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+  </head>
+  <body>
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="studio-cursor" id="studioCursor" aria-hidden="true">
+      <span class="studio-cursor__label" id="cursorLabel"></span>
+    </div>
+ 
+    <div class="preloader" id="preloader" data-fast="true" aria-hidden="true">
+      <div class="preloader__stage">
+        <div class="preloader__orbital">
+          <span class="preloader__ring--outer"></span>
+          <span class="preloader__ring--inner"></span>
+          <div class="preloader__crest"><img class="preloader__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="48" height="48" /></div>
+        </div>
+        <div class="preloader__bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="preloader__wordmark">About<span>.</span></div>
+        <div class="preloader__tagline">COPENHAGEN · KYOTO — ATELIER DIALOGUE</div>
+        <div class="preloader__meter">
+          <div class="preloader__bar"><div class="preloader__progress" id="preloaderBar"></div></div>
+          <span class="preloader__count" id="preloaderCount">00</span>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Shared Header -->
+    <header class="site-header" id="siteHeader">
+      <div class="site-header__inner">
+        <div class="header-left">
+          <a
+            href="index.html"
+            class="brand-mark"
+            aria-label="Halden Studio Home"
+          >
+            <img
+              class="brand-mark__logo"
+              src="halden-logo.png"
+              alt="Halden Studio Emblem"
+              width="38"
+              height="38"
+            />
+            <span>Halden<span class="brand-mark__dot"></span></span>
+          </a>
+        </div>
+ 
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html" class="is-active" aria-current="page">About</a>
+          <a href="engineering.html">Engineering</a>
+          <a href="collection.html">Collection</a>
+          <a href="lookbook.html">Lookbook</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+ 
+        <div class="header-actions">
+          <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open menu"
+          >
+            Menu
+          </button>
+          <button
+            class="icon-pill theme-toggle-btn"
+            id="themeToggle"
+            type="button"
+            aria-pressed="false"
+            title="Switch to Dark Mode"
+          >
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg>
+            <span class="theme-label">Dark</span>
+          </button>
+          <button
+            class="icon-pill"
+            id="searchOpenBtn"
+            type="button"
+            aria-label="Search objects"
+          >
+            Search
+          </button>
+          <button
+            class="icon-pill cart-trigger"
+            id="cartOpenBtn"
+            type="button"
+            aria-label="Open shopping bag"
+          >
+            Bag <span class="cart-badge" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+ 
+    <main>
+      <div class="eng-scroll-progress" id="aboutScrollProgress" aria-hidden="true"><span></span></div>
+      <nav class="eng-section-rail" id="aboutSectionRail" aria-label="About Sections">
+        <button class="eng-rail-btn is-active" type="button" data-scroll-target="#sec-hero"><span class="eng-rail-num">01</span><span class="eng-rail-label">Atelier</span></button>
+        <button class="eng-rail-btn" type="button" data-scroll-target="#two-cities"><span class="eng-rail-num">02</span><span class="eng-rail-label">Two Cities</span></button>
+        <button class="eng-rail-btn" type="button" data-scroll-target="#sec-principles"><span class="eng-rail-num">03</span><span class="eng-rail-label">Principles</span></button>
+        <button class="eng-rail-btn" type="button" data-scroll-target="#sec-workflow"><span class="eng-rail-num">04</span><span class="eng-rail-label">Workflow</span></button>
+        <button class="eng-rail-btn" type="button" data-scroll-target="#sec-makers"><span class="eng-rail-num">05</span><span class="eng-rail-label">Makers</span></button>
+        <button class="eng-rail-btn" type="button" data-scroll-target="#sec-charter"><span class="eng-rail-num">06</span><span class="eng-rail-label">Charter</span></button>
+        <button class="eng-rail-btn" type="button" data-scroll-target="#cta-salon"><span class="eng-rail-num">07</span><span class="eng-rail-label">Salons</span></button>
+      </nav>
+
+      <!-- ==================================================================
+         SECTION 1: Copenhagen & Kyoto Twin-Arch Atelier Hero
+         ================================================================== -->
+      <section class="page-hero about-atelier-hero" id="sec-hero" data-about-section="sec-hero">
+        <div class="container page-hero__inner">
+          <div class="page-hero__grid">
+            <div class="page-hero__copy">
+              <span class="about-hero-eyebrow">ABOUT HALDEN</span>
+              <span class="about-hero-rule" aria-hidden="true"></span>
+ 
+              <h1 class="page-hero__title">
+                <span class="line-mask"
+                  ><span class="hero-line">Quiet permanence,</span></span
+                >
+                <span class="line-mask"
+                  ><span class="hero-line">forged by hand.</span></span
+                >
+              </h1>
+ 
+              <p class="page-hero__lead">
+                Sound instruments, ceramic objects and lighting,<br />
+                crafted between Copenhagen and Kyoto.
+              </p>
+ 
+              <div class="hero__cta-row">
+                <a href="#two-cities" class="btn-atelier-outline"
+                  >Our Two Cities <span aria-hidden="true">&#8594;</span></a
+                >
+              </div>
+ 
+              
+            </div>
+ 
+            <div class="page-hero__stage" id="aboutDioramaStage">
+              <div class="atelier-build-chip" id="aboutBuildStatus" aria-live="polite">
+                <span class="atelier-build-chip__dot" aria-hidden="true"></span>
+                <span>Building 01/05 · Travertine Plinth</span>
+              </div>
+              <canvas
+                id="aboutHeroCanvas"
+                aria-label="Interactive 3D Copenhagen and Kyoto Atelier Twin-Arch Diorama"
+              ></canvas>
+              <div
+                class="diorama-hotspots"
+                id="dioramaHotspots"
+                role="group"
+                aria-label="Interactive workshop objects"
+              >
+                <button
+                  class="diorama-hotspot"
+                  type="button"
+                  data-hotspot="lathe"
+                  aria-label="Inspect Precision Metal Lathe"
+                >
+                  <span class="diorama-hotspot__dot" aria-hidden="true"></span>
+                  <span class="diorama-hotspot__tip">Metal Lathe</span>
+                </button>
+                <button
+                  class="diorama-hotspot"
+                  type="button"
+                  data-hotspot="brass"
+                  aria-label="Inspect Brushed Brass Component"
+                >
+                  <span class="diorama-hotspot__dot" aria-hidden="true"></span>
+                  <span class="diorama-hotspot__tip">Brass Bezel</span>
+                </button>
+                <button
+                  class="diorama-hotspot"
+                  type="button"
+                  data-hotspot="lamp"
+                  aria-label="Inspect Opal Pendant Lamp"
+                >
+                  <span class="diorama-hotspot__dot" aria-hidden="true"></span>
+                  <span class="diorama-hotspot__tip">Pendant Lamp</span>
+                </button>
+                <button
+                  class="diorama-hotspot"
+                  type="button"
+                  data-hotspot="wheel"
+                  aria-label="Inspect Pottery Throwing Wheel"
+                >
+                  <span class="diorama-hotspot__dot" aria-hidden="true"></span>
+                  <span class="diorama-hotspot__tip">Pottery Wheel</span>
+                </button>
+                <button
+                  class="diorama-hotspot"
+                  type="button"
+                  data-hotspot="stoneware"
+                  aria-label="Inspect Glazed Stoneware"
+                >
+                  <span class="diorama-hotspot__dot" aria-hidden="true"></span>
+                  <span class="diorama-hotspot__tip">Stoneware</span>
+                </button>
+              </div>
+            </div>
+          </div>
+ 
+          <aside
+            class="atelier-detail-panel"
+            id="atelierDetailPanel"
+            role="dialog"
+            aria-labelledby="detailPanelTitle"
+            hidden
+          >
+            <div class="atelier-detail-panel__head">
+              <span class="atelier-detail-panel__city" id="detailPanelCity"
+                >COPENHAGEN ATELIER</span
+              >
+              <button
+                type="button"
+                class="atelier-detail-panel__close"
+                id="detailPanelClose"
+                aria-label="Close object details"
+              >
+                &times;
+              </button>
+            </div>
+            <h2 class="atelier-detail-panel__title" id="detailPanelTitle">
+              Precision Engine Lathe
+            </h2>
+            <dl class="atelier-detail-panel__meta">
+              <div>
+                <dt>Material</dt>
+                <dd id="detailPanelMaterial"></dd>
+              </div>
+              <div>
+                <dt>Role</dt>
+                <dd id="detailPanelRole"></dd>
+              </div>
+            </dl>
+            <p class="atelier-detail-panel__craft" id="detailPanelCraft"></p>
+          </aside>
+        </div>
+      </section>
+ 
+      <!-- ==================================================================
+         SECTION 2: Dual Ateliers — Copenhagen & Kyoto (Unique Ceramic Image)
+         ================================================================== -->
+      <section class="cities-section container" id="two-cities" data-about-section="two-cities">
+        <span class="eyebrow" style="margin-bottom: 0.9rem">Dual Ateliers</span>
+        <h2 class="section-title">
+          Two cities, one <em>tactile</em> discipline.
+        </h2>
+ 
+        <div class="cities-grid">
+          <article class="city-card about-reveal">
+            <div class="city-card__media">
+              <img
+                src="about-copenhagen.jpg"
+                alt="Copenhagen CNC milled aluminum ring, knurled brass dial, and brass calipers on travertine workbench"
+                loading="lazy"
+              />
+            </div>
+            <span class="city-card__coords">01 / COPENHAGEN — REFSHALEØEN</span>
+            <h3 class="city-card__title">
+              Precision Metal &amp; Acoustic Physics
+            </h3>
+            <p class="city-card__copy">
+              Our Danish studio houses five-axis billet milling, our anechoic
+              calibration chamber, and final electronics assembly. Every chassis
+              chamfer and phase lens is prototyped here.
+            </p>
+          </article>
+ 
+          <article class="city-card about-reveal">
+            <div class="city-card__media">
+              <img
+                src="about-kyoto.jpg"
+                alt="Kyoto ceramic craft and raw mineral stoneware studio"
+                loading="lazy"
+              />
+            </div>
+            <span class="city-card__coords">02 / KYOTO — NAKAGYO WARD</span>
+            <h3 class="city-card__title">Kiln Clay, Timber &amp; Quiet Form</h3>
+            <p class="city-card__copy">
+              In partnership with third-generation ceramicists outside Kyoto,
+              our second atelier shapes stoneware acoustic vessels, wool baffle
+              dyes, and ammonia-fumed timber housings.
+            </p>
+          </article>
+        </div>
+      </section>
+ 
+      <!-- ==================================================================
+         SECTION 3: Founding Principles (Obsidian Band)
+         ================================================================== -->
+      <section class="principles-section" id="sec-principles" data-about-section="sec-principles">
+        <div class="container">
+          <span
+            class="eyebrow"
+            style="color: var(--ink-on-dark-soft); margin-bottom: 0.9rem"
+            >Founding Principles</span
+          >
+          <h2 class="section-title" style="max-width: 16ch">
+            What guides every <em>drawing</em>.
+          </h2>
+ 
+          <div class="principles-grid reveal-stagger">
+            <article
+              class="principle-card"
+              style="--card-bg: url(&quot;principle-01.jpg&quot;)"
+            >
+              <span class="principle-card__num">PRINCIPLE 01</span>
+              <div>
+                <h3 class="principle-card__title">
+                  Zero Glue, Zero Obsolescence
+                </h3>
+                <p class="principle-card__text" style="margin-top: 0.8rem">
+                  Every enclosure uses standard stainless hex fasteners rather
+                  than permanent adhesives so any driver or board can be
+                  serviced in ten minutes.
+                </p>
+              </div>
+            </article>
+ 
+            <article
+              class="principle-card"
+              style="--card-bg: url(&quot;principle-02.jpg&quot;)"
+            >
+              <span class="principle-card__num">PRINCIPLE 02</span>
+              <div>
+                <h3 class="principle-card__title">
+                  No Screens on the Faceplate
+                </h3>
+                <p class="principle-card__text" style="margin-top: 0.8rem">
+                  Weighted brass dials and warm mechanical detents let you
+                  adjust volume or light entirely by muscle memory without
+                  glowing pixels.
+                </p>
+              </div>
+            </article>
+ 
+            <article
+              class="principle-card"
+              style="--card-bg: url(&quot;principle-03.jpg&quot;)"
+            >
+              <span class="principle-card__num">PRINCIPLE 03</span>
+              <div>
+                <h3 class="principle-card__title">
+                  Living Surfaces That Patina
+                </h3>
+                <p class="principle-card__text" style="margin-top: 0.8rem">
+                  We leave brass unlacquered, travertine unfilled, and oak oiled
+                  rather than plastic-coated so objects record decades of
+                  listening.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- ==================================================================
+         SECTION 4: Interactive Craft Workflow & Schematic Viewer
+         ================================================================== -->
+      <section class="process-section container" id="sec-workflow" data-about-section="sec-workflow">
+        <span class="eyebrow" style="margin-bottom: 0.9rem"
+          >Atelier Workflow</span
+        >
+        <h2 class="section-title">
+          From raw billet to <em>calibrated</em> room.
+        </h2>
+ 
+        <div class="process-layout">
+          <div class="process-visual about-reveal">
+            <div class="process-visual__head">
+              <span
+                id="processStageNum"
+                style="color: var(--accent-terracotta); font-weight: 500"
+                >STAGE 01</span
+              >
+              <span>WORKSHOP LEDGER</span>
+            </div>
+            <img
+              id="processStageImg"
+              src="process-01.jpg"
+              alt="Halden Atelier Stage 01 — Five-Axis Billet Milling"
+              loading="lazy"
+            />
+            <div class="process-visual__tag">
+              <span id="processCaption"
+                >01 / BILLET SELECTION &amp; MILLING</span
+              >
+              <span id="processMetric">TOLERANCE: ±0.02 MM</span>
+            </div>
+          </div>
+ 
+          <div class="process-steps">
+            <div
+              class="process-step is-active"
+              data-img="process-01.jpg"
+              data-alt="Halden Atelier Stage 01 — Five-Axis Billet Milling"
+              data-caption="01 / BILLET SELECTION &amp; MILLING"
+              data-metric="TOLERANCE: ±0.02 MM"
+            >
+              <div class="process-step__head">
+                <h3 class="process-step__title">
+                  01. Five-Axis Billet Milling
+                </h3>
+                <span class="font-mono" style="color: var(--ink-muted)"
+                  >4.5 HRS / UNIT</span
+                >
+              </div>
+              <p class="process-step__desc">
+                Each monoblock enclosure starts as an 18 kg block of 70%
+                recycled European 6061 aluminum, hollowed internally to
+                eliminate standing-wave resonance.
+              </p>
+            </div>
+            <div
+              class="process-step"
+              data-img="process-02.jpg"
+              data-alt="Halden Atelier Stage 02 — Timber Joinery and Ceramic Firing"
+              data-caption="02 / TIMBER JOINERY &amp; KILN WORK"
+              data-metric="DRYING: 18 MONTHS"
+            >
+              <div class="process-step__head">
+                <h3 class="process-step__title">
+                  02. Timber Joinery &amp; Ceramic Firing
+                </h3>
+                <span class="font-mono" style="color: var(--ink-muted)"
+                  >SMALL BATCH</span
+                >
+              </div>
+              <p class="process-step__desc">
+                Smoked Danish oak planks and Shigaraki stoneware elements are
+                hand-finished with cold-pressed linseed oil and natural mineral
+                slips.
+              </p>
+            </div>
+            <div
+              class="process-step"
+              data-img="process-03.jpg"
+              data-alt="Halden Atelier Stage 03 — 48-Hour Acoustic Burn-In"
+              data-caption="03 / ANECHOIC VOICE MATCHING"
+              data-metric="BURN-IN: 48 HOURS"
+            >
+              <div class="process-step__head">
+                <h3 class="process-step__title">
+                  03. 48-Hour Acoustic Burn-In
+                </h3>
+                <span class="font-mono" style="color: var(--ink-muted)"
+                  >±0.4 DB MATCH</span
+                >
+              </div>
+              <p class="process-step__desc">
+                Once wired, every speaker and planar driver undergoes two days
+                of swept-sine testing and individual calibration in our
+                Copenhagen chamber.
+              </p>
+            </div>
+            <div
+              class="process-step"
+              data-img="process-04.jpg"
+              data-alt="Halden Atelier Stage 04 — Numbered Archive Stamp and Hardware"
+              data-caption="04 / SERIALIZED BRASS STAMPING"
+              data-metric="EDITION ARCHIVE"
+            >
+              <div class="process-step__head">
+                <h3 class="process-step__title">04. Numbered Archive Stamp</h3>
+                <span class="font-mono" style="color: var(--ink-muted)"
+                  >LIFETIME LOG</span
+                >
+              </div>
+              <p class="process-step__desc">
+                Each piece receives a stamped brass serial plate logged in our
+                studio ledger so replacement parts match its exact production
+                tolerances decades later.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- ==================================================================
+         SECTION 5: Studio Leads & Disciplines
+         ================================================================== -->
+      <section class="team-section" id="sec-makers" data-about-section="sec-makers">
+        <div class="container">
+          <span class="eyebrow" style="margin-bottom: 0.9rem">The Atelier</span>
+          <h2 class="section-title">Led by <em>makers</em>, not committees.</h2>
+ 
+          <div class="grid-3 reveal-stagger" style="margin-top: 3rem">
+            <article class="info-card" style="background: var(--bg-canvas)">
+              <span class="team-card__role">INDUSTRIAL ARCHITECTURE / CPH</span>
+              <h3 class="team-card__name">Mikkel Lindberg</h3>
+              <p class="team-card__bio">
+                Former architectural metalworker trained in Aarhus. Leads
+                enclosure geometry, travertine plinths, and mechanical fastener
+                systems.
+              </p>
+            </article>
+            <article class="info-card" style="background: var(--bg-canvas)">
+              <span class="team-card__role"
+                >CERAMIC &amp; SURFACE CRAFT / KYO</span
+              >
+              <h3 class="team-card__name">Haruka Sato</h3>
+              <p class="team-card__bio">
+                Directs our Kyoto workshop partnerships—developing mineral
+                terracotta glazes, acoustic wool weaves, and patinated brass
+                hardware.
+              </p>
+            </article>
+            <article class="info-card" style="background: var(--bg-canvas)">
+              <span class="team-card__role">ELECTRO-ACOUSTICS / CPH</span>
+              <h3 class="team-card__name">Kasper Holm</h3>
+              <p class="team-card__bio">
+                Twenty years designing studio near-field monitors. Oversees
+                Class-AB amplification, passive crossovers, and planar
+                transducer tuning.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- ==================================================================
+         SECTION 6: Sustainability Charter & Studio Numbers (Sage Band)
+         ================================================================== -->
+      <section class="charter-section" id="sec-charter" data-about-section="sec-charter">
+        <div class="container charter-grid">
+          <div class="about-reveal">
+            <span class="eyebrow" style="color: rgba(242, 236, 226, 0.8)"
+              >Sustainability Charter</span
+            >
+            <h2 class="charter-title">
+              Longevity is the only honest <em>sustainability</em>.
+            </h2>
+            <p class="charter-copy">
+              Instead of seasonal refreshes, we keep circuit schematics public
+              and stock modular amplifier cartridges, grille rings, and earpads
+              for at least twelve years after each batch closes.
+            </p>
+          </div>
+          <div class="charter-metrics about-reveal">
+            <div class="charter-metric">
+              <div class="charter-metric__val">70%</div>
+              <div class="charter-metric__label">RECYCLED EUROPEAN BILLET</div>
+            </div>
+            <div class="charter-metric">
+              <div class="charter-metric__val">12 yrs</div>
+              <div class="charter-metric__label">SPARE PARTS GUARANTEE</div>
+            </div>
+            <div class="charter-metric">
+              <div class="charter-metric__val">0.0%</div>
+              <div class="charter-metric__label">VIRGIN PLASTIC HOUSINGS</div>
+            </div>
+            <div class="charter-metric">
+              <div class="charter-metric__val">240</div>
+              <div class="charter-metric__label">NUMBERED UNITS PER BATCH</div>
+            </div>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- ==================================================================
+         SECTION 7 (CTA): Book a Private Listening Session
+         ================================================================== -->
+      <section class="about-cta-section container" id="cta-salon" data-about-section="cta-salon">
+        <div class="about-cta-card about-reveal">
+          <div>
+            <span class="eyebrow">Private Listening Rooms</span>
+            <h2 class="about-cta__title">
+              Hear the room <em>before</em> you decide.
+            </h2>
+            <p
+              style="
+                color: var(--ink-secondary);
+                max-width: 44ch;
+                line-height: 1.65;
+              "
+            >
+              Bring your own vinyl pressings to our Copenhagen or Kyoto
+              listening salons, or explore our 3D catalog online.
+            </p>
+            <div class="about-cta__actions">
+              <a href="collection.html" class="btn btn-primary"
+                >Explore Collection</a
+              >
+              <a href="engineering.html" class="btn btn-outline"
+                >Inspect Engineering</a
+              >
+            </div>
+          </div>
+ 
+          <form class="booking-form" id="listeningBookingForm">
+            <span class="font-mono" style="color: var(--accent-terracotta)"
+              >REQUEST PRIVATE SESSION</span
+            >
+            <div class="booking-form__row">
+              <input
+                type="text"
+                placeholder="Your Name"
+                aria-label="Your Name"
+                required
+              />
+              <select id="bookingCity" aria-label="Studio City">
+                <option value="Copenhagen">Copenhagen — Refshaleøen</option>
+                <option value="Kyoto">Kyoto — Nakagyo Ward</option>
+              </select>
+            </div>
+            <input
+              type="email"
+              placeholder="you@studio.com"
+              aria-label="Email Address"
+              required
+            />
+            <button
+              class="btn btn-terracotta"
+              type="submit"
+              style="width: 100%"
+            >
+              Request Salon Appointment
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+ 
+    <!-- Shared Footer & Overlays -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a href="index.html" class="footer-brand"
+              ><img
+                class="footer-brand__logo"
+                src="halden-logo.png"
+                alt="Halden Studio Emblem"
+                width="46"
+                height="46"
+              /><span
+                >Halden<span style="color: var(--accent-terracotta)"
+                  >.</span
+                ></span
+              ></a
+            >
+            <p class="footer-copy">
+              Architectural sound instruments and tactile objects crafted
+              between Refshaleøen, Copenhagen and Nakagyo Ward, Kyoto.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Studio</a></li>
+              <li><a href="engineering.html">Engineering</a></li>
+              <li><a href="collection.html">Collection</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="lookbook.html">Lookbook</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="#cta-salon">Listening Rooms</a></li>
+              <li><a href="collection.html">3D Configurator</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Studio Dispatch</h4>
+            <p style="font-size: 0.86rem; color: var(--ink-on-dark-soft)">
+              Use code <strong>HALDEN10</strong> at checkout.
+            </p>
+            <form class="newsletter-form" id="newsletterForm">
+              <input
+                type="email"
+                placeholder="you@studio.com"
+                aria-label="Email address"
+                required
+              /><button type="submit">JOIN</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 HALDEN STUDIO APS — ALL RIGHTS RESERVED</span>
+        </div>
+      </div>
+    </footer>
+ 
+    <div class="backdrop" id="backdrop"></div>
+    <aside
+      class="cart-drawer"
+      id="cartDrawer"
+      aria-label="Shopping Bag"
+      aria-hidden="true"
+    >
+      <div class="drawer-head">
+        <h2>Your Bag</h2>
+        <button
+          class="close-btn"
+          id="cartCloseBtn"
+          type="button"
+          aria-label="Close bag"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="shipping-meter">
+        <div class="shipping-meter__text" id="shippingText">
+          Add $500 more for complimentary white-glove courier
+        </div>
+        <div class="shipping-meter__track">
+          <div class="shipping-meter__fill" id="shippingFill"></div>
+        </div>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer" id="cartFooter">
+        <form class="promo-row" id="promoForm">
+          <input
+            type="text"
+            id="promoInput"
+            placeholder="Promo code (try HALDEN10)"
+            aria-label="Promo code"
+          /><button type="submit">Apply</button>
+        </form>
+        <div class="cart-summary-line">
+          <span>Subtotal</span><span id="cartSubtotal">$0</span>
+        </div>
+        <div
+          class="cart-summary-line"
+          id="discountRow"
+          style="display: none; color: var(--accent-terracotta)"
+        >
+          <span>Studio Privilege (10%)</span><span id="cartDiscount">-$0</span>
+        </div>
+        <div class="cart-summary-line cart-summary-line--total">
+          <span>Estimated Total</span><span id="cartTotal">$0</span>
+        </div>
+        <button
+          class="btn btn-primary"
+          id="checkoutOpenBtn"
+          type="button"
+          style="width: 100%"
+        >
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+    <div
+      class="modal"
+      id="productModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      aria-hidden="true"
+    >
+      <div class="product-modal__grid">
+        <div class="product-modal__media">
+          <img id="modalImg" src="" alt="" />
+        </div>
+        <div class="product-modal__body">
+          <div>
+            <div class="modal-top-bar">
+              <span class="eyebrow" id="modalCategory">Acoustics</span
+              ><button class="close-btn" id="modalCloseBtn" type="button">
+                &times;
+              </button>
+            </div>
+            <h2
+              class="product-modal__title"
+              id="modalTitle"
+              style="margin-top: 1rem"
+            >
+              Product
+            </h2>
+            <div
+              class="product-modal__price"
+              id="modalPrice"
+              style="margin-top: 0.4rem"
+            >
+              $0
+            </div>
+            <p
+              class="product-modal__desc"
+              id="modalDesc"
+              style="margin-top: 1rem"
+            ></p>
+            <div style="margin-top: 1.25rem">
+              <span class="font-mono" style="color: var(--ink-muted)"
+                >Finish: <strong id="modalFinishLabel"></strong
+              ></span>
+              <div
+                class="swatch-row"
+                id="modalSwatches"
+                style="margin-top: 0.6rem"
+              ></div>
+            </div>
+          </div>
+          <div class="spec-table" id="modalSpecs"></div>
+          <button
+            class="btn btn-primary"
+            id="modalAddBtn"
+            type="button"
+            style="width: 100%"
+          >
+            Add to Bag
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal checkout-modal"
+      id="checkoutModal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Checkout"
+      aria-hidden="true"
+    >
+      <div class="modal-top-bar">
+        <span class="eyebrow">Atelier Checkout</span
+        ><button class="close-btn" id="checkoutCloseBtn" type="button">
+          &times;
+        </button>
+      </div>
+      <div class="checkout-steps" id="checkoutSteps">
+        <span class="is-current" data-step="1">01. Client Details</span
+        ><span data-step="2">02. Courier &amp; Payment</span
+        ><span data-step="3">03. Confirmation</span>
+      </div>
+      <div id="checkoutBody"></div>
+    </div>
+    <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+      <div class="search-input-wrap">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search speakers, brass lamps, travertine..."
+          aria-label="Search catalog"
+        /><button class="close-btn" id="searchCloseBtn" type="button">
+          &times;
+        </button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <span class="brand-mark" style="color: var(--ink-on-dark)"
+          ><img
+            class="brand-mark__logo"
+            src="halden-logo.png"
+            alt="Halden Studio Emblem"
+            width="34"
+            height="34"
+            style="background: var(--bg-paper)" /><span
+            >Halden<span class="brand-mark__dot"></span></span></span
+        ><button
+          class="close-btn"
+          id="mobileCloseBtn"
+          type="button"
+          style="border-color: var(--line-on-dark); color: var(--ink-on-dark)"
+        >
+          &times;
+        </button>
+      </div>
+      <nav class="mobile-drawer__links" aria-label="Mobile navigation">
+        <a href="index.html" class="mobile-link">Home</a
+        ><a href="about.html" class="mobile-link">About</a
+        ><a href="engineering.html" class="mobile-link">Engineering</a
+        ><a href="collection.html" class="mobile-link">Collection</a
+        ><a href="lookbook.html" class="mobile-link">Lookbook</a
+        ><a href="contact.html" class="mobile-link">Contact</a>
+      </nav>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast__dot"></span><span id="toastText">Confirmed</span>
+    </div>
+ 
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script defer src="about.js"></script>
+    <script defer src="abouthero.js"></script>
+    <script defer src="aboutherowork.js"></script>
+    <script defer src="theme.js"></script>
+  </body>
+</html>
+ 
