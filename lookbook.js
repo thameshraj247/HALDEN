@@ -983,14 +983,14 @@ window.Halden = window.Halden || {};
     if (!loader) { setTimeout(onFinish, 60); return; }
     var isFast = loader.getAttribute("data-fast") === "true", progress = 0;
     var step = setInterval(function () {
-      progress = Math.min(100, progress + (isFast ? 22 : Math.floor(Math.random() * 14) + 10));
+      progress = Math.min(100, progress + 36);
       if (countEl) countEl.textContent = String(progress).padStart(2, "0");
       if (barEl) barEl.style.width = progress + "%";
       if (progress >= 100) {
         clearInterval(step);
-        setTimeout(function () { loader.classList.add("is-done"); setTimeout(onFinish, 280); }, isFast ? 120 : 180);
+        setTimeout(function () { loader.classList.add("is-done"); setTimeout(onFinish, 90); }, 20);
       }
-    }, isFast ? 32 : 48);
+    }, 18);
   };
 })(window.Halden);
 

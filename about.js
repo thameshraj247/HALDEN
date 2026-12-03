@@ -1073,27 +1073,17 @@ window.Halden = window.Halden || {};
     }
     var isFast = loader.getAttribute("data-fast") === "true", progress = 0;
     var step = setInterval(function () {
-      progress = Math.min(100, progress + (isFast ? 22 : Math.floor(Math.random() * 14) + 10));
+      progress = Math.min(100, progress + 36);
       if (countEl) countEl.textContent = String(progress).padStart(2, "0");
       if (barEl) barEl.style.width = progress + "%";
       if (progress >= 100) {
         clearInterval(step);
         setTimeout(function () {
-          var fallback;
-          function finish() {
-            clearTimeout(fallback);
-            loader.removeEventListener("transitionend", onExit);
-            onFinish();
-          }
-          function onExit(event) {
-            if (event.target === loader && event.propertyName === "transform") finish();
-          }
-          loader.addEventListener("transitionend", onExit);
-          fallback = setTimeout(finish, 1000);
           loader.classList.add("is-done");
-        }, isFast ? 120 : 180);
+          setTimeout(onFinish, 90);
+        }, 20);
       }
-    }, isFast ? 32 : 48);
+    }, 18);
   };
 })(window.Halden);
 

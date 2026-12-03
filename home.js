@@ -919,21 +919,21 @@ function finish() {
   if (finished) return;
   finished = true;
   loader.classList.add("is-done");
-  setTimeout(onFinish, 720);
+  setTimeout(onFinish, 90);
 }
 
 var step = setInterval(function () {
-  progress = Math.min(100, progress + (isFast ? 22 : Math.floor(Math.random() * 14) + 10));
+  progress = Math.min(100, progress + 36);
   if (countEl) countEl.textContent = String(progress).padStart(2, "0");
   if (barEl) barEl.style.width = progress + "%";
   if (progress >= 100) {
     clearInterval(step);
-    setTimeout(finish, isFast ? 120 : 180);
+    setTimeout(finish, 20);
   }
-}, isFast ? 32 : 48);
+}, 18);
 
 // Safety net: never leave the curtain stuck
-setTimeout(finish, 4000);
+setTimeout(finish, 1200);
 
 };
 })(window.Halden);
