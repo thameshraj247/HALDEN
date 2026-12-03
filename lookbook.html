@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lookbook — HALDEN Architectural Sound &amp; Tactile Objects</title>
+  <meta name="description" content="Spatial studies of Halden acoustic instruments and lighting inside Copenhagen and Kyoto residences.">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="apple-touch-icon" href="halden-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lookbook.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <script>(function(){try{if(localStorage.getItem("halden_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+</head>
+<body>
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="studio-cursor" id="studioCursor" aria-hidden="true"><span class="studio-cursor__label" id="cursorLabel"></span></div>
+
+  <!-- Centered Acoustic Architectural Opening Loader -->
+  <div class="preloader" id="preloader" data-fast="true" aria-hidden="true">
+    <div class="preloader__stage">
+      <div class="preloader__orbital">
+        <span class="preloader__ring--outer"></span>
+        <span class="preloader__ring--inner"></span>
+        <div class="preloader__crest"><img class="preloader__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="48" height="48"></div>
+      </div>
+      <div class="preloader__bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="preloader__wordmark">Lookbook<span>.</span></div>
+      <div class="preloader__tagline">COPENHAGEN · KYOTO — ACOUSTIC ARCHITECTURE</div>
+      <div class="preloader__meter">
+        <div class="preloader__bar"><div class="preloader__progress" id="preloaderBar"></div></div>
+        <span class="preloader__count" id="preloaderCount">00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <div class="header-left">
+        <a href="index.html" class="brand-mark" aria-label="Halden Studio Home">
+          <img class="brand-mark__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="38" height="38">
+          <span>Halden<span class="brand-mark__dot"></span></span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="collection.html">Collection</a>
+        <a href="lookbook.html" class="is-active" aria-current="page">Lookbook</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">Menu</button>
+        <button class="icon-pill theme-toggle-btn" id="themeToggle" type="button" aria-pressed="false" title="Switch to Dark Mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg><span class="theme-label">Dark</span></button>
+        <button class="icon-pill" id="searchOpenBtn" type="button" aria-label="Search objects">Search</button>
+        <button class="icon-pill cart-trigger" id="cartOpenBtn" type="button" aria-label="Open shopping bag">Bag <span class="cart-badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================================================================
+         SECTION 1: Unique 3D Sunlit Architectural Room & Brass Lamp Hero
+         ================================================================== -->
+    <section class="page-hero lookbook-hero-scene">
+      <div class="page-hero__grid container">
+        <div class="page-hero__copy hero-match-copy">
+          <div class="hero__meta-row">
+            <span class="edition-tag">Spatial Studies / Inhabited Resonance</span>
+            <span class="font-mono" style="color: var(--ink-muted); font-size: var(--text-xs); letter-spacing: 0.08em;">RESIDENCE 01</span>
+          </div>
+          <h1 class="page-hero__title">
+            <span class="line-mask"><span class="hero-line">Light, shadow,</span></span>
+            <span class="line-mask"><span class="hero-line">&amp; <em>quiet</em> rooms.</span></span>
+          </h1>
+          <p class="page-hero__lead">
+            Sweep the Nordic daylight angle across our interactive 3D living room study below to see how afternoon light crosses the oak floorboards, white linen upholstery, and suspended wire lighting.
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 0.65rem; max-width: 360px;">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem;">
+              <span>SOLAR AZIMUTH</span>
+              <span style="color: var(--accent-terracotta);">08:00 — 18:00</span>
+            </div>
+            <input class="studio-slider" id="sunAngleSlider" type="range" min="10" max="90" value="62" aria-label="Sweep daylight shadow angle">
+          </div>
+
+          <div class="hero__cta-row">
+            <a href="#residence-01" class="btn btn-primary btn-hero-green">Inspect Residence 01 <span aria-hidden="true">&rarr;</span></a>
+            <a href="collection.html" class="btn btn-outline">Shop Spatial Pieces</a>
+          </div>
+        </div>
+
+        <div class="page-hero__stage page-hero__stage--hero-match" data-cursor="DRAG">
+          <canvas id="lookbookHeroCanvas" aria-label="Interactive 3D isometric Nordic living room diorama"></canvas>
+          <div class="stage-hud">
+            <div class="stage-hud__top"><span class="hud-chip hud-chip--dot">Nordic Living Room — 3D Isometric Study</span><span class="hud-chip">Dual-Axis Interior</span></div>
+            <div class="stage-hud__bottom"><span class="hud-chip">Drag Between 2 Interior Angles / Slide Sun Angle</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 2: Shoppable Residence 01 (Unique Interior Photograph)
+         ================================================================== -->
+    <section class="container band-pad reveal-up" id="residence-01">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.85rem;">Frederiksberg / Copenhagen</span>
+          <h2 class="section-title">Residence <em>01</em></h2>
+        </div>
+        <p style="max-width: 38ch; color: var(--ink-secondary); font-size: 0.94rem;">
+          Click either brass hotspot pin inside the photograph to inspect the M-01 Speaker or T-02 Turntable in context.
+        </p>
+      </div>
+
+      <div class="lookbook-slide__frame" style="height: clamp(360px, 60vh, 620px); border-radius: var(--radius-md);">
+        <img class="lookbook-slide__img" src="lookbook-interior.jpg" alt="Copenhagen living room featuring Halden speaker and turntable on travertine credenza">
+        <button class="hotspot" type="button" style="top: 59%; left: 40.5%;" data-product-id="m01" aria-label="Inspect M-01 Acoustic Monolith"></button>
+        <button class="hotspot" type="button" style="top: 63.5%; left: 56.5%;" data-product-id="t02" aria-label="Inspect T-02 Belt-Drive Turntable"></button>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 3: Horizontal Scroll-Pinned Architectural Elevation Studies
+         ================================================================== -->
+    <section class="lookbook-section" id="lookbook">
+      <div class="container lookbook__intro">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.85rem;">Spatial Elevations</span>
+          <h2 class="section-title">Room <em>Acoustics</em> in Plan</h2>
+        </div>
+        <p style="max-width: 38ch; color: var(--ink-secondary); font-size: 0.92rem;">
+          Scroll through six architectural room archetypes combining interior photography and dispersion elevation schematics.
+        </p>
+      </div>
+
+      <div class="lookbook__viewport">
+        <div class="lookbook__track" id="lookbookTrack">
+          <article class="lookbook-slide lookbook-slide--wide">
+            <div class="cad-panel lookbook-elevation-card" style="--elev-bg: url('lookbook-sec3-study-a.jpg');">
+              <span class="font-mono elev-tag">STUDY A — LIMEWASH LIVING ROOM (42 M²)</span>
+              <span class="font-mono elev-meta">RT60 TARGET: 0.48 SEC / NEAR-WALL BOUNDARY</span>
+            </div>
+          </article>
+
+          <article class="lookbook-slide">
+            <div class="cad-panel lookbook-elevation-card" style="--elev-bg: url('lookbook-sec3-study-b.jpg');">
+              <span class="font-mono elev-tag">STUDY B — ARCHITECT'S DESK (18 M²)</span>
+              <span class="font-mono elev-meta">L-01 + M-01 NEAR-FIELD AXIS</span>
+            </div>
+          </article>
+
+          <article class="lookbook-slide">
+            <div class="cad-panel lookbook-elevation-card" style="--elev-bg: url('lookbook-sec3-study-c.jpg');">
+              <span class="font-mono elev-tag">STUDY C — KYOTO TEA &amp; VINYL ROOM</span>
+              <span class="font-mono elev-meta">S-02 CONSOLE + T-02 DECK</span>
+            </div>
+          </article>
+
+          <article class="lookbook-slide">
+            <div class="cad-panel lookbook-elevation-card" style="--elev-bg: url('lookbook-sec3-study-d.jpg');">
+              <span class="font-mono elev-tag">STUDY D — CORNER DIFFUSION ALCOVE</span>
+              <span class="font-mono elev-meta">C-04 STONEWARE PASSIVE ABSORPTION</span>
+            </div>
+          </article>
+
+          <article class="lookbook-slide">
+            <div class="cad-panel lookbook-elevation-card" style="--elev-bg: url('lookbook-sec3-study-e.jpg');">
+              <span class="font-mono elev-tag">STUDY E — MEZZANINE LISTENING LOFT (58 M²)</span>
+              <span class="font-mono elev-meta">DUAL TWIN-CHANNEL WAVEGUIDE DISPERSION</span>
+            </div>
+          </article>
+
+          <article class="lookbook-slide">
+            <div class="cad-panel lookbook-elevation-card" style="--elev-bg: url('lookbook-sec3-study-f.jpg');">
+              <span class="font-mono elev-tag">STUDY F — WATERFRONT STUDIO ANNEX (32 M²)</span>
+              <span class="font-mono elev-meta">H-01 PLANAR + LOW-RESONANCE CREDENZA</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 4: Architectural Surface Acoustics (Photo Backdrop Band)
+         ================================================================== -->
+    <section class="band-dark band-pad lookbook-physics-band">
+      <div class="container" style="position: relative; z-index: 2;">
+        <span class="eyebrow" style="color: #ebbd83; margin-bottom: 0.85rem;">Room Physics</span>
+        <h2 class="section-title reveal-up">How walls shape <em>resonance</em>.</h2>
+
+        <div class="grid-3 reveal-stagger" style="margin-top: 2.5rem;">
+          <article class="info-card hover-photo-card" style="--card-bg: url('lookbook-sec4-plaster.jpg');">
+            <span class="font-mono hover-card__tag">LIMEWASH PLASTER</span>
+            <h3 class="info-card__title">Micro-Textured Reflection</h3>
+            <p class="info-card__copy">Mineral plaster scatters upper-mid frequencies gently without the sterile slap-echo of painted drywall.</p>
+          </article>
+          <article class="info-card hover-photo-card" style="--card-bg: url('lookbook-sec4-plinth.jpg');">
+            <span class="font-mono hover-card__tag">TRAVERTINE PLINTHS</span>
+            <h3 class="info-card__title">Floor Decoupling</h3>
+            <p class="info-card__copy">24 kg honed limestone shelves decouple turntable tonearms and cabinets from suspended wooden floorboards.</p>
+          </article>
+          <article class="info-card hover-photo-card" style="--card-bg: url('lookbook-sec4-wool.jpg');">
+            <span class="font-mono hover-card__tag">DANISH WOOL</span>
+            <h3 class="info-card__title">Natural Damping</h3>
+            <p class="info-card__copy">Heavy woven drapery and unbleached wool rugs pull RT60 reverberation into the warm 0.45-second sweet spot.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 5: Interior Architect Trade Program
+         ================================================================== -->
+    <section class="container band-pad reveal-up">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.85rem;">Architect &amp; Trade</span>
+          <h2 class="section-title">Specify Halden in <em>spatial</em> projects.</h2>
+        </div>
+        <p style="max-width: 38ch; color: var(--ink-secondary); font-size: 0.94rem;">
+          Dedicated CAD/3D STEP files, custom anodization batches, and trade pricing for hospitality and residential studios.
+        </p>
+      </div>
+
+      <div class="grid-3 reveal-stagger">
+        <article class="info-card hover-photo-card hover-photo-card--trade" style="--card-bg: url('lookbook-sec5-cad.jpg');">
+          <span class="font-mono hover-card__tag">01 / CAD &amp; BIM</span>
+          <h3 class="info-card__title">Full 3D Asset Library</h3>
+          <p class="info-card__copy">Download scale-accurate Rhino, Revit, and GLB assemblies for client interior renders.</p>
+        </article>
+        <article class="info-card hover-photo-card hover-photo-card--trade" style="--card-bg: url('lookbook-sec5-palettes.jpg');">
+          <span class="font-mono hover-card__tag">02 / CUSTOM PALETTES</span>
+          <h3 class="info-card__title">Architectural Anodization</h3>
+          <p class="info-card__copy">Match project brass, bronze, or oxide pigments on runs of six or more M-01 enclosures.</p>
+        </article>
+        <article class="info-card hover-photo-card hover-photo-card--trade" style="--card-bg: url('lookbook-sec5-brief.jpg');">
+          <span class="font-mono hover-card__tag">03 / ACOUSTIC BRIEF</span>
+          <h3 class="info-card__title">Placement Consultation</h3>
+          <p class="info-card__copy">Send floorplans to our Copenhagen acoustic engineers for dispersion and cabling layout notes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 6: Placement & Room Pairing Guide (Sage Band)
+         ================================================================== -->
+    <section class="charter-section">
+      <div class="container charter-grid">
+        <div class="reveal-up">
+          <span class="eyebrow" style="color: rgba(242, 236, 226, 0.8);">Placement Guide</span>
+          <h2 class="charter-title">Set twenty centimeters from the <em>wall</em>.</h2>
+          <p class="charter-copy">Our rear acoustic port breathes cleanly with just 20 cm of clearance—making M-01 and T-02 effortless to place on shallow credenzas and architectural bookshelves.</p>
+        </div>
+        <div class="charter-metrics reveal-up">
+          <div class="charter-metric"><div class="charter-metric__val">20 cm</div><div class="charter-metric__label">MINIMUM REAR CLEARANCE</div></div>
+          <div class="charter-metric"><div class="charter-metric__val">160°</div><div class="charter-metric__label">HORIZONTAL DISPERSION</div></div>
+          <div class="charter-metric"><div class="charter-metric__val">2700K</div><div class="charter-metric__label">L-01 WARM EVENING GLOW</div></div>
+          <div class="charter-metric"><div class="charter-metric__val">0.48s</div><div class="charter-metric__label">IDEAL LIVING ROOM RT60</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 7 (CTA): Shop Collection or Request Material Swatches
+         ================================================================== -->
+    <section class="container band-pad reveal-up">
+      <div class="about-cta-card lookbook-cta-card">
+        <div style="position: relative; z-index: 2;">
+          <span class="eyebrow" style="color: #ebbd83;">From Study to Space</span>
+          <h2 class="about-cta__title" style="color: #faf6ee; font-family: var(--font-serif); font-size: var(--text-2xl); line-height: 0.98; margin-block: 0.9rem 1.2rem;">
+            Bring the palette <em>to your desk</em>.
+          </h2>
+          <p style="color: rgba(244, 239, 230, 0.86); max-width: 44ch; line-height: 1.65;">Explore the full Collection or order physical stone, anodized alloy, and timber samples.</p>
+        </div>
+        <div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: flex-end;">
+          <a href="collection.html" class="btn lookbook-cta-btn--primary">Shop Collection</a>
+          <a href="contact.html" class="btn lookbook-cta-btn--ghost">Contact Studio</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer & Overlays -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div><a href="index.html" class="footer-brand"><img class="footer-brand__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="46" height="46"><span>Halden<span style="color: var(--accent-terracotta);">.</span></span></a><p class="footer-copy">Architectural sound instruments and tactile objects crafted between Refshaleøen, Copenhagen and Nakagyo Ward, Kyoto.</p></div>
+        <div class="footer-col"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Studio</a></li><li><a href="engineering.html">Engineering</a></li><li><a href="collection.html">Collection</a></li></ul></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="lookbook.html">Lookbook</a></li><li><a href="contact.html">Contact</a></li><li><a href="about.html#cta-salon">Listening Rooms</a></li><li><a href="collection.html">3D Configurator</a></li></ul></div>
+        <div class="footer-col"><h4>Studio Dispatch</h4><p style="font-size: 0.86rem; color: var(--ink-on-dark-soft);">Use code <strong>HALDEN10</strong> at checkout.</p><form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="you@studio.com" aria-label="Email address" required><button type="submit">JOIN</button></form></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 HALDEN STUDIO APS — ALL RIGHTS RESERVED</span></div>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="drawer-head"><h2>Your Bag</h2><button class="close-btn" id="cartCloseBtn" type="button">&times;</button></div>
+    <div class="shipping-meter"><div class="shipping-meter__text" id="shippingText">Add $500 more for complimentary white-glove courier</div><div class="shipping-meter__track"><div class="shipping-meter__fill" id="shippingFill"></div></div></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <form class="promo-row" id="promoForm"><input type="text" id="promoInput" placeholder="Promo code (try HALDEN10)"><button type="submit">Apply</button></form>
+      <div class="cart-summary-line"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+      <div class="cart-summary-line" id="discountRow" style="display: none; color: var(--accent-terracotta);"><span>Studio Privilege (10%)</span><span id="cartDiscount">-$0</span></div>
+      <div class="cart-summary-line cart-summary-line--total"><span>Estimated Total</span><span id="cartTotal">$0</span></div>
+      <button class="btn btn-primary" id="checkoutOpenBtn" type="button" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  </aside>
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="product-modal__grid"><div class="product-modal__media"><img id="modalImg" src="" alt=""></div><div class="product-modal__body"><div><div class="modal-top-bar"><span class="eyebrow" id="modalCategory">Acoustics</span><button class="close-btn" id="modalCloseBtn" type="button">&times;</button></div><h2 class="product-modal__title" id="modalTitle" style="margin-top: 1rem;">Product</h2><div class="product-modal__price" id="modalPrice" style="margin-top: 0.4rem;">$0</div><p class="product-modal__desc" id="modalDesc" style="margin-top: 1rem;"></p><div style="margin-top: 1.25rem;"><span class="font-mono" style="color: var(--ink-muted);">Finish: <strong id="modalFinishLabel"></strong></span><div class="swatch-row" id="modalSwatches" style="margin-top: 0.6rem;"></div></div></div><div class="spec-table" id="modalSpecs"></div><button class="btn btn-primary" id="modalAddBtn" type="button" style="width: 100%;">Add to Bag</button></div></div>
+  </div>
+  <div class="modal checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout" aria-hidden="true">
+    <div class="modal-top-bar"><span class="eyebrow">Atelier Checkout</span><button class="close-btn" id="checkoutCloseBtn" type="button">&times;</button></div>
+    <div class="checkout-steps" id="checkoutSteps"><span class="is-current" data-step="1">01. Client Details</span><span data-step="2">02. Courier &amp; Payment</span><span data-step="3">03. Confirmation</span></div>
+    <div id="checkoutBody"></div>
+  </div>
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-input-wrap"><input type="search" id="searchInput" placeholder="Search speakers, brass lamps, travertine..." aria-label="Search catalog"><button class="close-btn" id="searchCloseBtn" type="button">&times;</button></div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display: flex; justify-content: space-between; align-items: center;"><span class="brand-mark" style="color: var(--ink-on-dark);"><img class="brand-mark__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="34" height="34" style="background: var(--bg-paper);"><span>Halden<span class="brand-mark__dot"></span></span></span><button class="close-btn" id="mobileCloseBtn" type="button" style="border-color: var(--line-on-dark); color: var(--ink-on-dark);">&times;</button></div>
+    <nav class="mobile-drawer__links" aria-label="Mobile navigation"><a href="index.html" class="mobile-link">Home</a><a href="about.html" class="mobile-link">About</a><a href="engineering.html" class="mobile-link">Engineering</a><a href="collection.html" class="mobile-link">Collection</a><a href="lookbook.html" class="mobile-link">Lookbook</a><a href="contact.html" class="mobile-link">Contact</a></nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast__dot"></span><span id="toastText">Confirmed</span></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="lookbook.js"></script>
+  <script defer src="theme.js"></script>
+</body>
+</html>
