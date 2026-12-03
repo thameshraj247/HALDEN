@@ -1,0 +1,549 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HALDEN — Architectural Sound &amp; Tactile Objects</title>
+    <meta name="description" content="Independent industrial design studio crafting cast-metal acoustic instruments, lighting, and tactile desk objects in Copenhagen and Kyoto.">
+
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" href="halden-logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="theme-dark.css">
+    <script>(function(){try{if(localStorage.getItem("halden_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+  </head>
+  <body>
+
+    <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="studio-cursor" id="studioCursor" aria-hidden="true"><span class="studio-cursor__label" id="cursorLabel"></span></div>
+
+    <!-- Centered Acoustic Architectural Opening Loader -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader__stage">
+        <div class="preloader__orbital">
+          <span class="preloader__ring--outer"></span>
+          <span class="preloader__ring--inner"></span>
+          <div class="preloader__crest"><img class="preloader__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="48" height="48"></div>
+        </div>
+        <div class="preloader__bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="preloader__wordmark">Halden<span>.</span></div>
+        <div class="preloader__tagline">COPENHAGEN · KYOTO — ACOUSTIC ARCHITECTURE</div>
+        <div class="preloader__meter">
+          <div class="preloader__bar"><div class="preloader__progress" id="preloaderBar"></div></div>
+          <span class="preloader__count" id="preloaderCount">00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared Header: Brand Left, Borderless Centered Nav, Actions Right -->
+    <header class="site-header" id="siteHeader">
+      <div class="site-header__inner">
+        <div class="header-left">
+          <a href="index.html" class="brand-mark" aria-label="Halden Studio Home">
+            <img class="brand-mark__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="38" height="38">
+            <span>Halden<span class="brand-mark__dot"></span></span>
+          </a>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="index.html" class="is-active" aria-current="page">Home</a>
+          <a href="about.html">About</a>
+          <a href="engineering.html">Engineering</a>
+          <a href="collection.html">Collection</a>
+          <a href="lookbook.html">Lookbook</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">Menu</button>
+          <button class="icon-pill theme-toggle-btn" id="themeToggle" type="button" aria-pressed="false" title="Switch to Dark Mode">
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg>
+            <span class="theme-label">Dark</span>
+          </button>
+          <button class="icon-pill" id="searchOpenBtn" type="button" aria-label="Search objects">Search</button>
+          <button class="icon-pill cart-trigger" id="cartOpenBtn" type="button" aria-label="Open shopping bag">
+            Bag <span class="cart-badge" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ==================================================================
+          SECTION 1: Hero — Interactive Realistic 3D M-01 Acoustic Monolith
+          ================================================================== -->
+      <section class="hero">
+        <canvas id="heroHangingLampCanvas" class="hero-hanging-lamp-canvas" aria-hidden="true"></canvas>
+        <div class="hero__grid container">
+          <div class="hero__copy">
+            <div class="hero__meta-row">
+              <span class="edition-tag">Edition 04 — Now Shipping</span>
+              <span class="font-mono" style="color: var(--ink-muted);">Series M-01 / Copenhagen</span>
+            </div>
+
+            <h1 class="hero__title">
+              <span class="line-mask"><span class="hero-line">Tactile sound,</span></span>
+              <span class="line-mask"><span class="hero-line">cast in <em>solid</em></span></span>
+              <span class="line-mask"><span class="hero-line">architecture.</span></span>
+            </h1>
+
+            <p class="hero__lead">
+              Milled from 6061 billet aluminum and anchored in honed travertine. The <strong>M-01 Acoustic Monolith</strong> delivers a balanced, tactile sound with a timeless presence.
+            </p>
+
+            <div class="hero-finish">
+              <div class="hero-finish__header">
+                <span class="eyebrow">Surface Finish</span>
+                <span class="hero-finish__name" id="heroFinishName">Forest Green / Brushed Brass</span>
+              </div>
+              <div class="swatch-row" role="radiogroup" aria-label="Select M-01 surface finish">
+                <button class="swatch-btn is-active" type="button" data-finish="sage" style="background: #263E35;" aria-label="Forest Green"></button>
+                <button class="swatch-btn" type="button" data-finish="sand" style="background: #d9cfc0;" aria-label="Anodized Sand"></button>
+                <button class="swatch-btn" type="button" data-finish="obsidian" style="background: #23201e;" aria-label="Obsidian Slate"></button>
+                <button class="swatch-btn" type="button" data-finish="terracotta" style="background: #c4512d;" aria-label="Terracotta Oxide"></button>
+              </div>
+            </div>
+
+            <div class="hero__cta-row">
+              <button class="btn btn-hero-green" id="heroOrderBtn" type="button">Add M-01 to Bag — $1,280 <span aria-hidden="true">→</span></button>
+              <a class="btn btn-outline btn-hero-anatomy" href="engineering.html">
+                <svg class="btn-cube-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                Inspect 3D Anatomy
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-stage-slot hero-stage-slot--hero" id="heroStageHomeSlot">
+            <div class="hero__stage" id="heroStage">
+              <canvas id="heroCanvas" aria-label="Interactive 3D model of Halden M-01 Acoustic Monolith"></canvas>
+              <div class="hero-callouts" id="heroCallouts" aria-hidden="true">
+                <svg class="hero-callouts__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <path id="calloutLineDial" class="callout-path" d="M 59 22 Q 69 12 79 13"></path>
+                  <path id="calloutLineBody" class="callout-path" d="M 45 45 Q 38 38 30 39"></path>
+                  <path id="calloutLineGrille" class="callout-path" d="M 60 54 Q 69 51 79 52"></path>
+                  <path id="calloutLineBase" class="callout-path" d="M 46 77 Q 56 84 68 83"></path>
+                </svg>
+                <span class="callout-pin" id="pinDial" data-part="dial" style="left: 59%; top: 22%;">+</span>
+                <span class="callout-pill" id="pillDial" data-part="dial" style="left: 79%; top: 13%;">Brass Dial · Play</span>
+                <span class="callout-pin" id="pinBody" data-part="body" style="left: 45%; top: 45%;">+</span>
+                <span class="callout-pill" id="pillBody" data-part="body" style="left: 30%; top: 39%;">Aluminum Body</span>
+                <span class="callout-pin" id="pinGrille" data-part="grille" style="left: 60%; top: 54%;">+</span>
+                <span class="callout-pill" id="pillGrille" data-part="grille" style="left: 79%; top: 52%;">Wool Grille</span>
+                <span class="callout-pin" id="pinBase" data-part="base" style="left: 46%; top: 77%;">+</span>
+                <span class="callout-pill" id="pillBase" data-part="base" style="left: 68%; top: 83%;">Travertine Base</span>
+              </div>
+              <div class="speaker-music-notes" id="speakerMusicNotes" aria-hidden="true"></div>
+              <button class="speaker-power-hud" id="speakerPowerHud" type="button" aria-pressed="false" aria-label="Toggle M-01 speaker playback">
+                <span class="speaker-power-dot" aria-hidden="true"></span>
+                <span id="speakerPowerText">Press Brass Dial to Play</span>
+                <span class="speaker-eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-pillars container" id="heroPillars" aria-label="Key architectural specifications">
+          <div class="hero-pillar">
+            <svg class="hero-pillar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 3 3 7.5 12 12 21 7.5 12 3"></polygon>
+              <polyline points="3 12 12 16.5 21 12"></polyline>
+              <polyline points="3 16.5 12 21 21 16.5"></polyline>
+            </svg>
+            <div><strong>Premium Material</strong><span>6061 Aluminum</span></div>
+          </div>
+          <div class="hero-pillar">
+            <svg class="hero-pillar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12h2l2-4 2 8 3-11 3 14 2-7 2 2h2"></path>
+            </svg>
+            <div><strong>Rich Acoustic</strong><span>Balanced &amp; Natural</span></div>
+          </div>
+          <div class="hero-pillar">
+            <svg class="hero-pillar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <div><strong>Architectural Form</strong><span>Minimal &amp; Timeless</span></div>
+          </div>
+          <div class="hero-pillar">
+            <svg class="hero-pillar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"></path>
+            </svg>
+            <div><strong>Built to Last</strong><span>Serviceable Design</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+          Specification Marquee Ticker (Directly Below Hero)
+          ================================================================== -->
+      <div class="ticker-band" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-item"><strong>M-01 Monolith</strong> — Class-AB Dual Amplification <span class="ticker-sep">/</span></div>
+          <div class="ticker-item"><strong>CNC 6061-T6</strong> — Bead-blasted aluminum enclosure <span class="ticker-sep">/</span></div>
+          <div class="ticker-item"><strong>42 Hz – 28 kHz</strong> — Zero-resonance acoustic baffle <span class="ticker-sep">/</span></div>
+          <div class="ticker-item"><strong>Lifetime Service</strong> — Modular replaceable internals <span class="ticker-sep">/</span></div>
+          <div class="ticker-item"><strong>M-01 Monolith</strong> — Class-AB Dual Amplification <span class="ticker-sep">/</span></div>
+          <div class="ticker-item"><strong>CNC 6061-T6</strong> — Bead-blasted aluminum enclosure <span class="ticker-sep">/</span></div>
+        </div>
+      </div>
+
+      <!-- ==================================================================
+          SECTION 2: Flagship Studio Spotlight (Interactive 3D Card Dock)
+          ================================================================== -->
+      <section class="container band-pad" id="flagship-spotlight">
+        <div class="grid-2" style="align-items: center;">
+          <div class="hero-stage-slot hero-stage-slot--spotlight" id="spotlightStageSlot" aria-hidden="true">
+            <div class="stage-hud spotlight-hud">
+              <div class="stage-hud__top">
+                <span class="hud-chip hud-chip--dot">EDITION 04 · COPENHAGEN PLINTH</span>
+                <span class="hud-chip">M-01 · 3D STUDY</span>
+              </div>
+              <div class="stage-hud__bottom spotlight-hud__bottom">
+                <span class="spotlight-pedestal-caption">6061 Billet · Honed Roman Travertine</span>
+                <span class="spotlight-pedestal-hint">Drag speaker to orbit 360°</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="spotlight-copy" id="spotlightCopy">
+            <span class="eyebrow spotlight-eyebrow">Flagship Study / M-01</span>
+            <h2 class="section-title spotlight-title">Warmth cast in <em>forest green.</em></h2>
+            <p class="spotlight-lead">
+              Precision-milled in marine-grade aluminum and finished in a satin anodized texture, the M-01 delivers a balanced, tactile sound with a timeless architectural presence.
+            </p>
+            <div class="spotlight-specs" role="list">
+              <div class="spotlight-spec" role="listitem">
+                <svg class="spotlight-spec__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 3 3 7.5 12 12 21 7.5 12 3"></polygon>
+                  <polyline points="3 12 12 16.5 21 12"></polyline>
+                  <polyline points="3 16.5 12 21 21 16.5"></polyline>
+                </svg>
+                <div>
+                  <strong>Premium Material</strong>
+                  <span>6061 Aluminum</span>
+                </div>
+              </div>
+              <div class="spotlight-spec" role="listitem">
+                <svg class="spotlight-spec__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12h2l2-4 2 8 3-11 3 14 2-7 2 2h2"></path>
+                </svg>
+                <div>
+                  <strong>Rich Acoustic</strong>
+                  <span>Balanced &amp; Natural</span>
+                </div>
+              </div>
+              <div class="spotlight-spec" role="listitem">
+                <svg class="spotlight-spec__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                <div>
+                  <strong>Architectural Form</strong>
+                  <span>Minimal &amp; Timeless</span>
+                </div>
+              </div>
+              <div class="spotlight-spec" role="listitem">
+                <svg class="spotlight-spec__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"></path>
+                </svg>
+                <div>
+                  <strong>Built to Last</strong>
+                  <span>Serviceable Design</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <a href="collection.html" class="btn spotlight-btn">View Full Details <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+          SECTION 3: Studio Thesis (Obsidian Band)
+          ================================================================== -->
+      <section class="band-dark">
+        <div class="philosophy-band">
+          <div class="container band-pad reveal-up">
+            <div class="grid-2" style="align-items: center;">
+              <div>
+                <span class="eyebrow" style="color: var(--accent-brass); margin-bottom: 1rem;">Design Philosophy</span>
+                <h2 class="section-title" style="max-width: 14ch;">Sound objects built for <em>decades</em>, not cycles.</h2>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 1.35rem; max-width: 44ch;">
+                <p style="color: rgba(242, 236, 226, 0.88); font-size: 1.02rem; line-height: 1.72;">
+                  Every Halden instrument rejects sealed plastics and touchscreens in favor of solid billet aluminum, unlacquered brass rotary encoders, and natural mineral stone.
+                </p>
+                <div><a href="about.html" class="btn btn-terracotta">Read Studio Story</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+          SECTION 4: Interactive Floating Interior Showcase (3 Lenses)
+          ================================================================== -->
+      <section class="home-atelier-showcase" id="sec-home-lenses">
+        <div class="container home-showcase-shell reveal-up">
+          <div class="showcase-rail" role="tablist" aria-label="Select Halden Studio chapter">
+            <button class="showcase-rail__btn is-active" type="button" data-lens-idx="0" role="tab" aria-selected="true" aria-label="Engineering Cutaway">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </button>
+            <button class="showcase-rail__btn" type="button" data-lens-idx="1" role="tab" aria-selected="false" aria-label="Spatial Lookbook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </button>
+            <button class="showcase-rail__btn" type="button" data-lens-idx="2" role="tab" aria-selected="false" aria-label="Salons &amp; Concierge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </button>
+          </div>
+
+          <div class="showcase-composite">
+            <div class="showcase-left-card">
+              <div class="showcase-pendant-wrap" aria-hidden="true">
+                <canvas id="homeSec4PendantCanvas"></canvas>
+              </div>
+              <div class="showcase-left-card__foot">
+                <span class="showcase-left-card__eyebrow">Our studios</span>
+                <strong class="showcase-left-card__city" id="showcaseLeftCity">Refshaleøen</strong>
+                <span class="showcase-left-card__sub" id="showcaseLeftSub">Copenhagen · Kyoto</span>
+                <div class="showcase-left-bars" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="showcase-right-card">
+              <div class="showcase-stat-col">
+                <div>
+                  <div class="showcase-stat-val" id="showcaseStatVal">12</div>
+                  <div class="showcase-stat-label" id="showcaseStatLabel">Year repair archive</div>
+                </div>
+                <div>
+                  <span class="showcase-thumb-eyebrow" id="showcaseThumbLabel">Inside the studio</span>
+                  <div class="showcase-thumb-wrap">
+                    <img id="showcaseThumbImg" src="card-engineering.jpg" alt="Halden Studio engineering craft detail">
+                  </div>
+                </div>
+              </div>
+
+              <div class="showcase-copy-col">
+                <span class="showcase-eyebrow" id="showcaseEyebrow">01 / ENGINEERING ARCHITECTURE</span>
+                <h2 class="showcase-title" id="showcaseTitle">Acoustic craft, <em>designed around your space.</em></h2>
+                <h3 class="showcase-subtitle" id="showcaseSubtitle">Instruments built to open</h3>
+                <p class="showcase-desc" id="showcaseDesc">
+                  Every Halden headphone, turntable, and amplifier is engineered around serviceable 6061 aluminum chassis and unlacquered C360 brass controls—crafted between Copenhagen and Kyoto.
+                </p>
+                <div class="showcase-divider"></div>
+                <span class="showcase-promise-top" id="showcasePromiseTop">Complimentary guidance</span>
+                <strong class="showcase-promise-bold" id="showcasePromiseBold">Room acoustic calibration &amp; private listening</strong>
+                <a href="engineering.html" class="showcase-cta-btn" id="showcaseCtaBtn">
+                  <span id="showcaseCtaLabel">Explore engineering</span>
+                  <span class="showcase-cta-badge" aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-dots" role="tablist" aria-label="Slide pagination">
+            <button class="showcase-dot is-active" type="button" data-lens-idx="0" aria-label="Lens 1: Engineering"></button>
+            <button class="showcase-dot" type="button" data-lens-idx="1" aria-label="Lens 2: Lookbook"></button>
+            <button class="showcase-dot" type="button" data-lens-idx="2" aria-label="Lens 3: Contact"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+          SECTION 5: Interactive Room Resonance & Acoustic Wave Lab
+          ================================================================== -->
+      <section class="container band-pad reveal-up">
+        <div class="wave-lab-card">
+          <div style="display: flex; flex-direction: column; gap: 1.15rem;">
+            <span class="eyebrow">Acoustic Simulator</span>
+            <h2 class="section-title" style="font-size: clamp(2rem, 3.4vw, 2.9rem);">Tune output to your <em>room</em>.</h2>
+            <p style="color: var(--ink-secondary); font-size: 0.94rem; line-height: 1.65;">
+              Adjust your listening room footprint below to preview how the M-01 internal waveguide balances low-end standing waves.
+            </p>
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.45rem;">
+                <span class="font-mono" style="color: var(--ink-muted);">ROOM FOOTPRINT</span>
+                <span class="font-mono" id="roomSizeVal" style="color: var(--accent-terracotta);">28 m²</span>
+              </div>
+              <input class="studio-slider" id="roomSizeSlider" type="range" min="12" max="65" value="28" aria-label="Room size in square meters">
+            </div>
+          </div>
+
+          <div class="wave-canvas-box">
+            <canvas id="soundwaveCanvas" aria-label="Live acoustic dispersion waveform"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+          SECTION 6: Atelier Manifesto & Metrics (Sage Band)
+          ================================================================== -->
+      <section class="manifesto-band">
+        <div class="container manifesto__inner">
+          <blockquote class="manifesto__quote">
+            “Good industrial design removes everything loud until only <em>clarity</em> and touch remain.”
+          </blockquote>
+
+          <div class="manifesto__stats">
+            <div class="stat-box"><div class="stat-box__val">12 yrs</div><div class="stat-box__label">Modular Parts Guarantee</div></div>
+            <div class="stat-box"><div class="stat-box__val">0.0%</div><div class="stat-box__label">Virgin Plastic Enclosures</div></div>
+            <div class="stat-box"><div class="stat-box__val">48 hrs</div><div class="stat-box__label">Acoustic Burn-in Calibration</div></div>
+            <div class="stat-box"><div class="stat-box__val">30 days</div><div class="stat-box__label">Home Listening Trial</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+          SECTION 7 (CTA): Enter the Collection or Book Listening Salon
+          ================================================================== -->
+      <section class="container band-pad reveal-up" id="sec-home-cta">
+        <div class="home-cta-card">
+          <div class="home-cta-card__content">
+            <span class="home-cta-pill"><span class="home-cta-pill__dot" aria-hidden="true"></span>Edition 04 — Now Open</span>
+            <h2 class="home-cta__title">
+              Bring quiet <em>architecture</em> home.
+            </h2>
+            <p class="home-cta__copy">
+              Explore all six serialized pieces in our Collection with live 3D configurators, or book a private listening session in Copenhagen or Kyoto.
+            </p>
+            <div class="home-cta__actions">
+              <a href="collection.html" class="btn home-cta-btn--primary">Explore Collection <span aria-hidden="true">&rarr;</span></a>
+              <a href="about.html#cta-salon" class="btn home-cta-btn--ghost">Book Listening Room</a>
+            </div>
+            <div class="home-cta__specs">
+              <span>Forest Wool Acoustic Mesh</span>
+              <span>Honed Travertine Plinth</span>
+              <span>Warm Opal Diffuser</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Architectural Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a href="index.html" class="footer-brand"><img class="footer-brand__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="46" height="46"><span>Halden<span style="color: var(--accent-terracotta);">.</span></span></a>
+            <p class="footer-copy">Architectural sound instruments and tactile objects crafted between Refshaleøen, Copenhagen and Nakagyo Ward, Kyoto.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Studio</a></li>
+              <li><a href="engineering.html">Engineering</a></li>
+              <li><a href="collection.html">Collection</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="lookbook.html">Lookbook</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="about.html#cta-salon">Listening Rooms</a></li>
+              <li><a href="collection.html">3D Configurator</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Studio Dispatch</h4>
+            <p style="font-size: 0.86rem; color: var(--ink-on-dark-soft);">Use code <strong>HALDEN10</strong> at checkout for 10% studio privilege.</p>
+            <form class="newsletter-form" id="newsletterForm">
+              <input type="email" placeholder="you@studio.com" aria-label="Email address" required>
+              <button type="submit">JOIN</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 HALDEN STUDIO APS — ALL RIGHTS RESERVED</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Shared Overlays -->
+    <div class="backdrop" id="backdrop"></div>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" aria-hidden="true">
+      <div class="drawer-head"><h2>Your Bag</h2><button class="close-btn" id="cartCloseBtn" type="button" aria-label="Close bag">&times;</button></div>
+      <div class="shipping-meter"><div class="shipping-meter__text" id="shippingText">Add $500 more for complimentary white-glove courier</div><div class="shipping-meter__track"><div class="shipping-meter__fill" id="shippingFill"></div></div></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer" id="cartFooter">
+        <form class="promo-row" id="promoForm"><input type="text" id="promoInput" placeholder="Promo code (try HALDEN10)" aria-label="Promo code"><button type="submit">Apply</button></form>
+        <div class="cart-summary-line"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+        <div class="cart-summary-line" id="discountRow" style="display: none; color: var(--accent-terracotta);"><span>Studio Privilege (10%)</span><span id="cartDiscount">-$0</span></div>
+        <div class="cart-summary-line cart-summary-line--total"><span>Estimated Total</span><span id="cartTotal">$0</span></div>
+        <button class="btn btn-primary" id="checkoutOpenBtn" type="button" style="width: 100%;">Proceed to Checkout</button>
+      </div>
+    </aside>
+
+    <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+      <div class="product-modal__grid">
+        <div class="product-modal__media"><img id="modalImg" src="" alt=""></div>
+        <div class="product-modal__body">
+          <div>
+            <div class="modal-top-bar"><span class="eyebrow" id="modalCategory">Acoustics</span><button class="close-btn" id="modalCloseBtn" type="button" aria-label="Close product details">&times;</button></div>
+            <h2 class="product-modal__title" id="modalTitle" style="margin-top: 1rem;">Product Name</h2>
+            <div class="product-modal__price" id="modalPrice" style="margin-top: 0.4rem;">$0</div>
+            <p class="product-modal__desc" id="modalDesc" style="margin-top: 1rem;"></p>
+            <div style="margin-top: 1.25rem;"><span class="font-mono" style="color: var(--ink-muted);">Finish: <strong id="modalFinishLabel" style="color: var(--ink-primary);"></strong></span><div class="swatch-row" id="modalSwatches" style="margin-top: 0.6rem;"></div></div>
+          </div>
+          <div class="spec-table" id="modalSpecs"></div>
+          <button class="btn btn-primary" id="modalAddBtn" type="button" style="width: 100%;">Add to Bag</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout" aria-hidden="true">
+      <div class="modal-top-bar"><span class="eyebrow">Atelier Checkout</span><button class="close-btn" id="checkoutCloseBtn" type="button" aria-label="Close checkout">&times;</button></div>
+      <div class="checkout-steps" id="checkoutSteps"><span class="is-current" data-step="1">01. Client Details</span><span data-step="2">02. Courier &amp; Payment</span><span data-step="3">03. Confirmation</span></div>
+      <div id="checkoutBody"></div>
+    </div>
+
+    <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+      <div class="search-input-wrap"><input type="search" id="searchInput" placeholder="Search speakers, brass lamps, travertine..." aria-label="Search catalog"><button class="close-btn" id="searchCloseBtn" type="button" aria-label="Close search">&times;</button></div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="brand-mark" style="color: var(--ink-on-dark);"><img class="brand-mark__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="34" height="34" style="background: var(--bg-paper);"><span>Halden<span class="brand-mark__dot"></span></span></span>
+        <button class="close-btn" id="mobileCloseBtn" type="button" style="border-color: var(--line-on-dark); color: var(--ink-on-dark);">&times;</button>
+      </div>
+      <nav class="mobile-drawer__links" aria-label="Mobile navigation">
+        <a href="index.html" class="mobile-link">Home</a>
+        <a href="about.html" class="mobile-link">About</a>
+        <a href="engineering.html" class="mobile-link">Engineering</a>
+        <a href="collection.html" class="mobile-link">Collection</a>
+        <a href="lookbook.html" class="mobile-link">Lookbook</a>
+        <a href="contact.html" class="mobile-link">Contact</a>
+      </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast__dot"></span><span id="toastText">Added to bag</span></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script defer src="home.js"></script>
+    <script defer src="theme.js"></script>
+  </body>
+  </html>

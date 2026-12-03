@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering — HALDEN Architectural Sound &amp; Tactile Objects</title>
+  <meta name="description" content="Explore the internal 3D anatomy, CNC tolerances, Class-AB amplification, and acoustic frequency response of Halden instruments.">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="apple-touch-icon" href="halden-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="engineering.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <script>(function(){try{if(localStorage.getItem("halden_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+</head>
+<body>
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="studio-cursor" id="studioCursor" aria-hidden="true"><span class="studio-cursor__label" id="cursorLabel"></span></div>
+
+  <div class="preloader" id="preloader" data-fast="true" aria-hidden="true">
+    <div class="preloader__stage">
+      <div class="preloader__orbital">
+        <span class="preloader__ring--outer"></span>
+        <span class="preloader__ring--inner"></span>
+        <div class="preloader__crest"><img class="preloader__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="48" height="48"></div>
+      </div>
+      <div class="preloader__bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="preloader__wordmark">Engineering<span>.</span></div>
+      <div class="preloader__tagline">MODULAR ANATOMY &amp; ACOUSTIC LAB</div>
+      <div class="preloader__meter">
+        <div class="preloader__bar"><div class="preloader__progress" id="preloaderBar"></div></div>
+        <span class="preloader__count" id="preloaderCount">00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <div class="header-left">
+        <a href="index.html" class="brand-mark" aria-label="Halden Studio Home">
+          <img class="brand-mark__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="38" height="38">
+          <span>Halden<span class="brand-mark__dot"></span></span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="engineering.html" class="is-active" aria-current="page">Engineering</a>
+        <a href="collection.html">Collection</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">Menu</button>
+        <button class="icon-pill theme-toggle-btn" id="themeToggle" type="button" aria-pressed="false" title="Switch to Dark Mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg><span class="theme-label">Dark</span></button>
+        <button class="icon-pill" id="searchOpenBtn" type="button" aria-label="Search objects">Search</button>
+        <button class="icon-pill cart-trigger" id="cartOpenBtn" type="button" aria-label="Open shopping bag">Bag <span class="cart-badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="eng-scroll-progress" id="engScrollProgress" aria-hidden="true"><span></span></div>
+    <nav class="eng-section-rail" id="engSectionRail" aria-label="Engineering Sections">
+      <button class="eng-rail-btn is-active" type="button" data-scroll-target="#sec-hero"><span class="eng-rail-num">01</span><span class="eng-rail-label">Cutaway</span></button>
+      <button class="eng-rail-btn" type="button" data-scroll-target="#sec-turntable"><span class="eng-rail-num">02</span><span class="eng-rail-label">Analog T-02</span></button>
+      <button class="eng-rail-btn" type="button" data-scroll-target="#anatomy"><span class="eng-rail-num">03</span><span class="eng-rail-label">Anatomy</span></button>
+      <button class="eng-rail-btn" type="button" data-scroll-target="#sec-dsp"><span class="eng-rail-num">04</span><span class="eng-rail-label">DSP Curve</span></button>
+      <button class="eng-rail-btn" type="button" data-scroll-target="#sec-classab"><span class="eng-rail-num">05</span><span class="eng-rail-label">Class-AB</span></button>
+      <button class="eng-rail-btn" type="button" data-scroll-target="#sec-anechoic"><span class="eng-rail-num">06</span><span class="eng-rail-label">Anechoic</span></button>
+      <button class="eng-rail-btn" type="button" data-scroll-target="#sec-cta"><span class="eng-rail-num">07</span><span class="eng-rail-label">Configure</span></button>
+    </nav>
+
+    <!-- ==================================================================
+         SECTION 1: Unique 3D Exploded Cutaway Hero (Slider + X-Ray)
+         ================================================================== -->
+    <section class="page-hero" id="sec-hero" data-eng-section="sec-hero">
+      <div class="container page-hero__inner">
+        <div class="page-hero__grid">
+          <div class="page-hero__copy">
+            <div class="hero__meta-row">
+              <span class="edition-tag">Edition 04 — Modular Architecture</span>
+              <span class="font-mono" style="color: var(--ink-muted); font-size: var(--text-xs); letter-spacing: 0.08em;">ACOUSTIC &amp; MECHANICAL</span>
+            </div>
+
+            <h1 class="page-hero__title">
+              <span class="line-mask"><span class="hero-line">Built to be <em>opened</em>,</span></span>
+              <span class="line-mask"><span class="hero-line">never sealed.</span></span>
+            </h1>
+
+            <p class="page-hero__lead">
+              Drag the separation slider inside the 3D stage to inspect every serviceable sub-assembly inside the Forest Green H-01 Planar Studio Headphones, or toggle X-Ray Mesh to inspect its 98mm stator architecture.
+            </p>
+
+            <div class="hero__cta-row">
+              <button class="btn btn-hero-green" id="engWireToggle" type="button" aria-pressed="false">X-Ray Mesh: Off</button>
+              <a href="#anatomy" class="btn btn-outline btn-hero-outline">Scroll Chapter Anatomy <span aria-hidden="true">&#8595;</span></a>
+            </div>
+          </div>
+
+          <div class="page-hero__stage page-hero__stage--dark page-hero__stage--eng" data-cursor="DRAG">
+            <div class="eng-canvas-wrap">
+              <canvas id="engHeroCanvas" aria-label="Interactive exploded cutaway 3D Forest Green H-01 Planar Studio Headphones"></canvas>
+              <div class="stage-hud">
+                <div class="stage-hud__top">
+                  <span class="hud-chip hud-chip--dot eng-hud-chip" id="engHeroHudStatus">Assembling 01/05 · Travertine</span>
+                  <span class="hud-chip eng-hud-chip">H-01 · PLANAR STUDIO</span>
+                </div>
+                <div class="stage-hud__bottom">
+                  <span class="eng-stage-hint">98 MM PLANAR · DRAG TO ORBIT 360°</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="eng-controls-box">
+              <div class="eng-slider-head">
+                <span>LAYER SEPARATION</span>
+                <span id="engExplodeVal" style="color: #ebbd83; font-weight: 500;">36%</span>
+              </div>
+              <input class="studio-slider" id="engExplodeSlider" type="range" min="0" max="100" value="36" aria-label="Explode 3D assembly slider">
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-pillars" aria-label="Engineering Specifications">
+          <div class="hero-pillar">
+            <svg class="hero-pillar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+            <div><strong>Zero Glue Assembly</strong><span>Hex-Bolt Serviceable</span></div>
+          </div>
+          <div class="hero-pillar">
+            <svg class="hero-pillar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 3 3 7.5 12 12 21 7.5 12 3"></polygon>
+              <polyline points="3 12 12 16.5 21 12"></polyline>
+              <polyline points="3 16.5 12 21 21 16.5"></polyline>
+            </svg>
+            <div><strong>5-Axis 6061 Billet</strong><span>±0.02 mm Tolerance</span></div>
+          </div>
+          <div class="hero-pillar">
+            <svg class="hero-pillar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12h2l2-4 2 8 3-11 3 14 2-7 2 2h2"></path>
+            </svg>
+            <div><strong>2 × 85W Class-AB</strong><span>42 Hz – 28 kHz Output</span></div>
+          </div>
+          <div class="hero-pillar">
+            <svg class="hero-pillar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"></path>
+            </svg>
+            <div><strong>12-Year Archive</strong><span>Modular Part Spares</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 2: Analog Drive & Tonearm Geometry (Live 3D GLTF Assembly)
+         ================================================================== -->
+    <section class="band-paper band-pad reveal-up" id="sec-turntable" data-eng-section="sec-turntable">
+      <div class="container grid-2" style="align-items: center;">
+        <div class="eng-turntable-stage page-hero__stage--eng" data-cursor="3D">
+          <div class="stage-chip"><span class="stage-chip__dot"></span> T-02 Analog Bench — 33.3 RPM</div>
+          <canvas id="turntableCanvas" aria-label="Interactive 3D turntable assembly of Halden T-02"></canvas>
+          <div class="stage-telemetry">3.2 KG BILLET · &lt; 0.04% WRMS · DRAG TO ORBIT</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <span class="eyebrow">Analog Precision / T-02</span>
+          <h2 class="section-title">Zero-cogging optical <em>belt drive</em>.</h2>
+          <p style="color: var(--ink-secondary); line-height: 1.68; max-width: 46ch;">
+            An infrared optical tachometer reads platter velocity 2,400 times per rotation, feeding a brushless DC motor isolated from the smoked walnut plinth by sorbothane suspension rings.
+          </p>
+          <div class="spec-table">
+            <div><span>Wow &amp; Flutter</span><strong>&lt; 0.04% WRMS</strong></div>
+            <div><span>Platter Inertia</span><strong>3.2 kg Billet</strong></div>
+            <div><span>Bearing</span><strong>Ceramic Ball / Brass</strong></div>
+            <div><span>Tracking Error</span><strong>&lt; 0.14° / cm</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 3: Sticky 3D Mechanical Anatomy Chapters
+         ================================================================== -->
+    <section class="anatomy-section" id="anatomy" data-eng-section="anatomy">
+      <div class="container">
+        <div class="anatomy__header">
+          <div>
+            <span class="eyebrow" style="color: var(--ink-on-dark-soft); margin-bottom: 1rem;">Internal Architecture</span>
+            <h2 class="anatomy__title">Three layers of <em>serviceable</em> sound.</h2>
+          </div>
+          <p class="anatomy__sub">Scroll or click each engineering chapter to inspect the micro-perforated acoustic grille, 98mm planar stator driver, and 6061 billet frame with brass gain dial.</p>
+        </div>
+
+        <div class="anatomy__layout">
+          <div class="anatomy__visual" data-cursor="3D">
+            <canvas id="anatomyCanvas" aria-label="Exploded 3D mechanical view of Halden H-01 Planar Headphones"></canvas>
+            <div class="anatomy__overlay-spec">
+              <span id="anatomyStageLabel">STAGE 01 — OPEN-BACK GRILLE</span>
+              <span id="anatomyStageMetric">ACOUSTIC PASS: 98.4%</span>
+            </div>
+          </div>
+
+          <div class="anatomy__chapters">
+            <article class="chapter-card is-active" data-chapter="0">
+              <div class="chapter-card__num"><span>01 / OPEN-BACK BAFFLE</span><span>OUTER ASSEMBLY</span></div>
+              <h3 class="chapter-card__title">Micro-Perforated Brass Grille &amp; Pads</h3>
+              <p class="chapter-card__desc">Etched brass lattice screens and removable espresso leather ear cushions snap cleanly into the outer yoke for open-stage dispersion and rapid servicing.</p>
+              <div class="chapter-card__specs"><div><span>Transparency</span><strong>98.4% Acoustic Pass</strong></div><div><span>Cushioning</span><strong>Espresso Lambskin</strong></div></div>
+            </article>
+
+            <article class="chapter-card" data-chapter="1">
+              <div class="chapter-card__num"><span>02 / PLANAR TRANSDUCER</span><span>MAGNETIC CORE</span></div>
+              <h3 class="chapter-card__title">98mm Serpentine Foil &amp; Stators</h3>
+              <p class="chapter-card__desc">Matched double-sided neodymium stators sandwich a two-micron diaphragm traced with copper voice traces for vanishing distortion across the full audible band.</p>
+              <div class="chapter-card__specs"><div><span>Driver Area</span><strong>98 mm Planar Foil</strong></div><div><span>Distortion</span><strong>&lt; 0.03% THD @ 1kHz</strong></div></div>
+            </article>
+
+            <article class="chapter-card" data-chapter="2">
+              <div class="chapter-card__num"><span>03 / UNIBODY &amp; STAND</span><span>BILLET ARCHITECTURE</span></div>
+              <h3 class="chapter-card__title">CNC 6061 Earcups &amp; Brass Rotary Dial</h3>
+              <p class="chapter-card__desc">Five-axis milled forest-green earcup rings dock onto a honed travertine stand equipped with a weighted 128-step optical trim encoder.</p>
+              <div class="chapter-card__specs"><div><span>Frame Alloy</span><strong>6061-T6 Billet</strong></div><div><span>Encoder</span><strong>Optical 128-Step</strong></div></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 4: Interactive Frequency Response Lab
+         ================================================================== -->
+    <section class="container band-pad reveal-up" id="sec-dsp" data-eng-section="sec-dsp">
+      <div class="wave-lab-card" style="background: var(--bg-dark); color: var(--ink-on-dark); border-color: var(--line-on-dark);">
+        <div style="display: flex; flex-direction: column; gap: 1.15rem;">
+          <span class="eyebrow" style="color: var(--ink-on-dark-soft);">DSP &amp; Crossover Lab</span>
+          <h2 class="section-title" style="font-size: clamp(2rem, 3.2vw, 2.8rem);">Room-voicing <em>curves</em>.</h2>
+          <p style="color: var(--ink-on-dark-soft); font-size: 0.94rem; line-height: 1.65;">
+            Toggle between our three analog-voiced boundary filters to inspect the 42 Hz – 28 kHz response profile.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
+            <button class="filter-tab is-active" type="button" data-eq-mode="nearfield" style="color: var(--ink-on-dark); border-color: var(--line-on-dark);">Near-Field Desk</button>
+            <button class="filter-tab" type="button" data-eq-mode="loft" style="color: var(--ink-on-dark-soft); border-color: var(--line-on-dark);">Open Loft</button>
+            <button class="filter-tab" type="button" data-eq-mode="vinyl" style="color: var(--ink-on-dark-soft); border-color: var(--line-on-dark);">Warm Vinyl</button>
+          </div>
+        </div>
+        <div class="wave-canvas-box wave-canvas-box--dark">
+          <canvas id="freqChartCanvas" aria-label="Frequency response curve"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 5: Class-AB Signal Path & Thermal Dissipation
+         ================================================================== -->
+    <section class="band-paper band-pad" id="sec-classab" data-eng-section="sec-classab">
+      <div class="container">
+        <span class="eyebrow" style="margin-bottom: 0.85rem;">Electronic Architecture</span>
+        <h2 class="section-title reveal-up">Discrete signal <em>integrity</em>.</h2>
+
+        <div class="amp-stage-box page-hero__stage--eng reveal-up" data-cursor="3D">
+          <div class="stage-chip"><span class="stage-chip__dot"></span> Class-AB Thermal Spine — Dual Toroidal Isolation</div>
+          <canvas id="ampStageCanvas" aria-label="Interactive 3D Class-AB amplifier and toroidal isolation stage"></canvas>
+          <div class="stage-telemetry">2 × 85W CLASS-AB · ZERO FAN · DRAG TO ORBIT</div>
+        </div>
+
+        <div class="grid-3 reveal-stagger" style="margin-top: 2rem;">
+          <article class="info-card" style="background: var(--bg-canvas);">
+            <span class="font-mono" style="color: var(--accent-terracotta);">STAGE 01 / POWER</span>
+            <h3 class="info-card__title">Toroidal Isolation</h3>
+            <p class="info-card__copy">Custom-wound low-flux toroidal transformers feed independent analog rails, eliminating high-frequency switching noise.</p>
+          </article>
+          <article class="info-card" style="background: var(--bg-canvas);">
+            <span class="font-mono" style="color: var(--accent-terracotta);">STAGE 02 / CROSSOVER</span>
+            <h3 class="info-card__title">Polypropylene Film Caps</h3>
+            <p class="info-card__copy">Hand-matched air-core inductors and zero-electrolytic signal caps preserve micro-dynamics at intimate late-night listening levels.</p>
+          </article>
+          <article class="info-card" style="background: var(--bg-canvas);">
+            <span class="font-mono" style="color: var(--accent-terracotta);">STAGE 03 / THERMAL</span>
+            <h3 class="info-card__title">Passive Chassis Heatsink</h3>
+            <p class="info-card__copy">Output transistors bond directly to the 6.8 kg aluminum unibody—requiring zero noisy cooling fans.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 6: Anechoic Chamber Calibration Metrics (Sage Band)
+         ================================================================== -->
+    <section class="charter-section" id="sec-anechoic" data-eng-section="sec-anechoic">
+      <div class="container charter-grid">
+        <div class="reveal-up">
+          <span class="eyebrow" style="color: rgba(242, 236, 226, 0.8);">Test Protocol</span>
+          <h2 class="charter-title">Every unit measured in our <em>anechoic</em> bay.</h2>
+          <p class="charter-copy">Before receiving its stamped brass serial plate, each finished object completes 48 hours of thermal cycling, harmonic distortion sweeps, and stereo pair matching.</p>
+          <div class="anechoic-sweep-box">
+            <div class="anechoic-sweep-head"><span>20 HZ – 20 KHZ SWEPT-SINE TRACE</span><span id="anechoicSweepReadout">THD 0.024% · LIVE BAY</span></div>
+            <canvas id="anechoicSweepCanvas" aria-label="Animated swept-sine acoustic measurement trace"></canvas>
+          </div>
+        </div>
+        <div class="charter-metrics reveal-up">
+          <div class="charter-metric"><div class="charter-metric__val">&lt; 0.03%</div><div class="charter-metric__label">TOTAL HARMONIC DISTORTION</div></div>
+          <div class="charter-metric"><div class="charter-metric__val">±0.4 dB</div><div class="charter-metric__label">PAIR CALIBRATION TOLERANCE</div></div>
+          <div class="charter-metric"><div class="charter-metric__val">108 dB</div><div class="charter-metric__label">SIGNAL-TO-NOISE RATIO</div></div>
+          <div class="charter-metric"><div class="charter-metric__val">10 min</div><div class="charter-metric__label">MODULAR SERVICE ACCESS</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 7 (CTA): Configure & Order or Inspect Materials
+         ================================================================== -->
+    <section class="container band-pad reveal-up" id="sec-cta" data-eng-section="sec-cta">
+      <div class="about-cta-card engineering-cta-card">
+        <div style="position: relative; z-index: 2;">
+          <span class="eyebrow" style="color: #ebbd83;">Ready for Your Space</span>
+          <h2 class="about-cta__title" style="color: #faf6ee; font-family: var(--font-serif); font-size: var(--text-2xl); line-height: 0.98; margin-block: 0.9rem 1.2rem;">
+            Configure the <em>H-01</em> in 3D.
+          </h2>
+          <p style="color: rgba(244, 239, 230, 0.86); max-width: 44ch; line-height: 1.65;">Select your brushed titanium or walnut finish in our live Collection studio or reach our Copenhagen &amp; Kyoto ateliers.</p>
+        </div>
+        <div style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: flex-end;">
+          <a href="collection.html" class="btn engineering-cta-btn--primary">Shop Collection</a>
+          <a href="contact.html" class="btn engineering-cta-btn--ghost">Contact Studio</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer & Overlays -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div><a href="index.html" class="footer-brand"><img class="footer-brand__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="46" height="46"><span>Halden<span style="color: var(--accent-terracotta);">.</span></span></a><p class="footer-copy">Architectural sound instruments and tactile objects crafted between Refshaleøen, Copenhagen and Nakagyo Ward, Kyoto.</p></div>
+        <div class="footer-col"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Studio</a></li><li><a href="engineering.html">Engineering</a></li><li><a href="collection.html">Collection</a></li></ul></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="lookbook.html">Lookbook</a></li><li><a href="contact.html">Contact</a></li><li><a href="about.html#cta-salon">Listening Rooms</a></li><li><a href="collection.html">3D Configurator</a></li></ul></div>
+        <div class="footer-col"><h4>Studio Dispatch</h4><p style="font-size: 0.86rem; color: var(--ink-on-dark-soft);">Use code <strong>HALDEN10</strong> at checkout.</p><form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="you@studio.com" aria-label="Email address" required><button type="submit">JOIN</button></form></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 HALDEN STUDIO APS — ALL RIGHTS RESERVED</span></div>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="drawer-head"><h2>Your Bag</h2><button class="close-btn" id="cartCloseBtn" type="button">&times;</button></div>
+    <div class="shipping-meter"><div class="shipping-meter__text" id="shippingText">Add $500 more for complimentary white-glove courier</div><div class="shipping-meter__track"><div class="shipping-meter__fill" id="shippingFill"></div></div></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <form class="promo-row" id="promoForm"><input type="text" id="promoInput" placeholder="Promo code (try HALDEN10)"><button type="submit">Apply</button></form>
+      <div class="cart-summary-line"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+      <div class="cart-summary-line" id="discountRow" style="display: none; color: var(--accent-terracotta);"><span>Studio Privilege (10%)</span><span id="cartDiscount">-$0</span></div>
+      <div class="cart-summary-line cart-summary-line--total"><span>Estimated Total</span><span id="cartTotal">$0</span></div>
+      <button class="btn btn-primary" id="checkoutOpenBtn" type="button" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  </aside>
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="product-modal__grid"><div class="product-modal__media"><img id="modalImg" src="" alt=""></div><div class="product-modal__body"><div><div class="modal-top-bar"><span class="eyebrow" id="modalCategory">Acoustics</span><button class="close-btn" id="modalCloseBtn" type="button">&times;</button></div><h2 class="product-modal__title" id="modalTitle" style="margin-top: 1rem;">Product</h2><div class="product-modal__price" id="modalPrice" style="margin-top: 0.4rem;">$0</div><p class="product-modal__desc" id="modalDesc" style="margin-top: 1rem;"></p><div style="margin-top: 1.25rem;"><span class="font-mono" style="color: var(--ink-muted);">Finish: <strong id="modalFinishLabel"></strong></span><div class="swatch-row" id="modalSwatches" style="margin-top: 0.6rem;"></div></div></div><div class="spec-table" id="modalSpecs"></div><button class="btn btn-primary" id="modalAddBtn" type="button" style="width: 100%;">Add to Bag</button></div></div>
+  </div>
+  <div class="modal checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout" aria-hidden="true">
+    <div class="modal-top-bar"><span class="eyebrow">Atelier Checkout</span><button class="close-btn" id="checkoutCloseBtn" type="button">&times;</button></div>
+    <div class="checkout-steps" id="checkoutSteps"><span class="is-current" data-step="1">01. Client Details</span><span data-step="2">02. Courier &amp; Payment</span><span data-step="3">03. Confirmation</span></div>
+    <div id="checkoutBody"></div>
+  </div>
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-input-wrap"><input type="search" id="searchInput" placeholder="Search speakers, brass lamps, travertine..." aria-label="Search catalog"><button class="close-btn" id="searchCloseBtn" type="button">&times;</button></div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display: flex; justify-content: space-between; align-items: center;"><span class="brand-mark" style="color: var(--ink-on-dark);"><img class="brand-mark__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="34" height="34" style="background: var(--bg-paper);"><span>Halden<span class="brand-mark__dot"></span></span></span><button class="close-btn" id="mobileCloseBtn" type="button" style="border-color: var(--line-on-dark); color: var(--ink-on-dark);">&times;</button></div>
+    <nav class="mobile-drawer__links" aria-label="Mobile navigation"><a href="index.html" class="mobile-link">Home</a><a href="about.html" class="mobile-link">About</a><a href="engineering.html" class="mobile-link">Engineering</a><a href="collection.html" class="mobile-link">Collection</a><a href="lookbook.html" class="mobile-link">Lookbook</a><a href="contact.html" class="mobile-link">Contact</a></nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast__dot"></span><span id="toastText">Confirmed</span></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="engineering.js"></script>
+  <script defer src="theme.js"></script>
+</body>
+</html>

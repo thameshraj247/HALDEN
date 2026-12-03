@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — HALDEN Architectural Sound &amp; Tactile Objects</title>
+  <meta name="description" content="Connect directly with Halden Studio in Copenhagen and Kyoto for private listening salons, architectural commissions, and 12-year modular servicing.">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="apple-touch-icon" href="halden-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="contact.css">
+  <link rel="stylesheet" href="theme-dark.css">
+  <script>(function(){try{if(localStorage.getItem("halden_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+</head>
+<body>
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="studio-cursor" id="studioCursor" aria-hidden="true"><span class="studio-cursor__label" id="cursorLabel"></span></div>
+
+  <!-- Centered Acoustic Architectural Opening Loader -->
+  <div class="preloader" id="preloader" data-fast="true" aria-hidden="true">
+    <div class="preloader__stage">
+      <div class="preloader__orbital">
+        <span class="preloader__ring--outer"></span>
+        <span class="preloader__ring--inner"></span>
+        <div class="preloader__crest"><img class="preloader__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="48" height="48"></div>
+      </div>
+      <div class="preloader__bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="preloader__wordmark">Contact<span>.</span></div>
+      <div class="preloader__tagline">COPENHAGEN · KYOTO — ACOUSTIC ARCHITECTURE</div>
+      <div class="preloader__meter">
+        <div class="preloader__bar"><div class="preloader__progress" id="preloaderBar"></div></div>
+        <span class="preloader__count" id="preloaderCount">00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <div class="header-left">
+        <a href="index.html" class="brand-mark" aria-label="Halden Studio Home">
+          <img class="brand-mark__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="38" height="38">
+          <span>Halden<span class="brand-mark__dot"></span></span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="collection.html">Collection</a>
+        <a href="lookbook.html">Lookbook</a>
+        <a href="contact.html" class="is-active" aria-current="page">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">Menu</button>
+        <button class="icon-pill theme-toggle-btn" id="themeToggle" type="button" aria-pressed="false" title="Switch to Dark Mode"><svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg><span class="theme-label">Dark</span></button>
+        <button class="icon-pill" id="searchOpenBtn" type="button" aria-label="Search objects">Search</button>
+        <button class="icon-pill cart-trigger" id="cartOpenBtn" type="button" aria-label="Open shopping bag">Bag <span class="cart-badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="eng-scroll-progress" id="contactScrollProgress" aria-hidden="true"><span></span></div>
+    <nav class="eng-section-rail" id="contactSectionRail" aria-label="Contact Sections">
+      <button class="eng-rail-btn is-active" type="button" data-scroll-target="#sec-contact-hero"><span class="eng-rail-num">01</span><span class="eng-rail-label">Concierge</span></button>
+      <button class="eng-rail-btn" type="button" data-scroll-target="#sec-salons"><span class="eng-rail-num">02</span><span class="eng-rail-label">Salons</span></button>
+      <button class="eng-rail-btn" type="button" data-scroll-target="#sec-inquiry"><span class="eng-rail-num">03</span><span class="eng-rail-label">Inquiry</span></button>
+      <button class="eng-rail-btn" type="button" data-scroll-target="#sec-directory"><span class="eng-rail-num">04</span><span class="eng-rail-label">Directory</span></button>
+      <button class="eng-rail-btn" type="button" data-scroll-target="#sec-faq"><span class="eng-rail-num">05</span><span class="eng-rail-label">FAQ &amp; SLA</span></button>
+    </nav>
+
+    <!-- ==================================================================
+         SECTION 1: Direct Atelier Hero & Interactive 3D Desk Beacon
+         ================================================================== -->
+    <section class="page-hero contact-hero-scene" id="sec-contact-hero" data-contact-section="sec-contact-hero">
+      <div class="page-hero__grid container">
+        <div class="page-hero__copy hero-match-copy">
+          <div class="hero__meta-row">
+            <span class="edition-tag">Studio Concierge — Direct Line</span>
+            <span class="font-mono" style="color: var(--ink-muted); font-size: var(--text-xs); letter-spacing: 0.08em;">COPENHAGEN · KYOTO</span>
+          </div>
+          <h1 class="page-hero__title">
+            <span class="line-mask"><span class="hero-line">Speak directly</span></span>
+            <span class="line-mask"><span class="hero-line">with the <em>makers</em>.</span></span>
+          </h1>
+          <p class="page-hero__lead">
+            Every inquiry reaches our Copenhagen acoustic lab or Kyoto craft studio directly—for private listening appointments, architectural specifications, or modular servicing.
+          </p>
+
+          <div class="contact-quick-pills" role="group" aria-label="Select inquiry focus">
+            <button class="filter-tab is-active" type="button" data-topic="Private Listening">Private Listening</button>
+            <button class="filter-tab" type="button" data-topic="Bespoke Finishes">Bespoke Finishes</button>
+            <button class="filter-tab" type="button" data-topic="Architects &amp; Trade">Architects &amp; Trade</button>
+            <button class="filter-tab" type="button" data-topic="12-Year Servicing">12-Year Servicing</button>
+          </div>
+
+          <div class="hero__cta-row">
+            <a href="#sec-inquiry" class="btn btn-primary btn-hero-green">Send a Message <span aria-hidden="true">&rarr;</span></a>
+            <a href="#sec-salons" class="btn btn-outline">View Two Salons</a>
+          </div>
+        </div>
+
+        <div class="page-hero__stage page-hero__stage--hero-match" data-cursor="DRAG">
+          <canvas id="contactHeroCanvas" aria-label="Interactive 3D Home Interior Sideboard Vignette with Table Lamp, Acoustic Speaker and Ceramic Vessel"></canvas>
+          <div class="stage-hud">
+            <div class="stage-hud__top"><span class="hud-chip hud-chip--dot" id="contactHeroHud">Salon Interior Vignette — Live</span><span class="hud-chip">L-01 &amp; M-01 Study</span></div>
+            <div class="stage-hud__bottom"><span class="hud-chip">Drag to Orbit · Sideboard, Brass Lamp &amp; Acoustic Unit</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 2: Dual Listening Salons & Workshops (Copenhagen & Kyoto)
+         ================================================================== -->
+    <section class="container band-pad reveal-up" id="sec-salons" data-contact-section="sec-salons">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: 2.5rem;">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.75rem;">Two Cities</span>
+          <h2 class="section-title">Listening rooms &amp; <em>workshops</em>.</h2>
+        </div>
+        <p style="color: var(--ink-secondary); max-width: 44ch; font-size: 0.94rem; line-height: 1.65;">
+          Open Tuesday through Saturday by private appointment. Bring your own vinyl records or room floorplans.
+        </p>
+      </div>
+
+      <div class="grid-2 reveal-stagger">
+        <article class="contact-salon-card">
+          <div class="contact-salon-media">
+            <img src="contact-cph-salon.jpg" alt="Halden Copenhagen studio bench with brass calipers and billet parts" loading="lazy">
+            <span class="contact-clock-pill" id="cphClockPill">CPH · --:-- CET</span>
+          </div>
+          <div class="contact-salon-body">
+            <span class="font-mono" style="color: var(--accent-terracotta); font-size: 0.7rem;">01 / DENMARK — HEADQUARTERS</span>
+            <h3 class="contact-salon-title">Copenhagen — Refshaleøen</h3>
+            <p class="contact-salon-copy">Five-axis milling bay, anechoic testing chamber, and waterfront listening room housed in a former naval machine shop.</p>
+            <dl class="contact-salon-meta">
+              <div><dt>Address</dt><dd>Refshalevej 163A, 1432 København K</dd></div>
+              <div><dt>Direct Desk</dt><dd><a href="mailto:cph@haldenstudio.com">cph@haldenstudio.com</a> · +45 32 84 19 04</dd></div>
+              <div><dt>Hours</dt><dd>Tue – Sat, 10:00 – 18:00 CET</dd></div>
+            </dl>
+            <button class="btn btn-outline contact-book-city" type="button" data-book-city="Copenhagen">Book Copenhagen Salon &rarr;</button>
+          </div>
+        </article>
+
+        <article class="contact-salon-card">
+          <div class="contact-salon-media">
+            <img src="contact-kyo-salon.jpg" alt="Halden Kyoto quiet timber and ceramic listening space" loading="lazy">
+            <span class="contact-clock-pill" id="kyoClockPill">KYO · --:-- JST</span>
+          </div>
+          <div class="contact-salon-body">
+            <span class="font-mono" style="color: var(--accent-terracotta); font-size: 0.7rem;">02 / JAPAN — CERAMIC &amp; TIMBER STUDIO</span>
+            <h3 class="contact-salon-title">Kyoto — Nakagyo Ward</h3>
+            <p class="contact-salon-copy">Machining-free acoustic sanctuary dedicated to Shigaraki stoneware baffles, smoked oak joinery, and intimate vinyl auditions.</p>
+            <dl class="contact-salon-meta">
+              <div><dt>Address</dt><dd>482 Sanjo-dori, Nakagyo-ku, Kyoto 604-8006</dd></div>
+              <div><dt>Direct Desk</dt><dd><a href="mailto:kyo@haldenstudio.com">kyo@haldenstudio.com</a> · +81 75 555 0148</dd></div>
+              <div><dt>Hours</dt><dd>Tue – Sat, 11:00 – 19:00 JST</dd></div>
+            </dl>
+            <button class="btn btn-outline contact-book-city" type="button" data-book-city="Kyoto">Book Kyoto Salon &rarr;</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 3: Interactive Direct Inquiry & Appointment Form (Paper Band)
+         ================================================================== -->
+    <section class="band-paper band-pad reveal-up" id="sec-inquiry" data-contact-section="sec-inquiry">
+      <div class="container contact-inquiry-grid">
+        <div class="contact-inquiry-side">
+          <span class="eyebrow" style="margin-bottom: 0.85rem;">Direct Dispatch</span>
+          <h2 class="section-title">Write to our <em>bench</em> team.</h2>
+          <p style="color: var(--ink-secondary); line-height: 1.68; max-width: 44ch; margin-top: 1rem;">
+            Share room dimensions, serial numbers, or preferred listening dates. No call centers or automated ticket bots—an acoustic engineer or studio partner replies directly.
+          </p>
+
+          <div class="contact-checklist">
+            <div class="contact-check-item"><span class="contact-check-num">01</span><div><strong>Acoustic Placement Advice</strong><span>Send a floorplan photo and we map boundary EQ filters for your walls.</span></div></div>
+            <div class="contact-check-item"><span class="contact-check-num">02</span><div><strong>Private Vinyl Auditions</strong><span>60-minute unhurried listening blocks with coffee or Kyoto sencha.</span></div></div>
+            <div class="contact-check-item"><span class="contact-check-num">03</span><div><strong>Custom Voltage &amp; Finishes</strong><span>Worldwide 100V–240V transformer taps and bespoke patina orders.</span></div></div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <form class="booking-form contact-main-form" id="contactInquiryForm">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="font-mono" style="color: var(--accent-terracotta);">NEW ATELIER INQUIRY</span>
+              <span class="font-mono" style="color: var(--ink-muted); font-size: 0.68rem;">SLA &lt; 24 HOURS</span>
+            </div>
+
+            <div class="booking-form__row">
+              <label class="contact-field">
+                <span>Your Name *</span>
+                <input type="text" id="contactName" placeholder="Clara Lindqvist" required>
+              </label>
+              <label class="contact-field">
+                <span>Email Address *</span>
+                <input type="email" id="contactEmail" placeholder="you@studio.com" required>
+              </label>
+            </div>
+
+            <div class="booking-form__row">
+              <label class="contact-field">
+                <span>Preferred Atelier</span>
+                <select id="contactCitySelect" aria-label="Preferred Atelier">
+                  <option value="Copenhagen">Copenhagen — Refshaleøen</option>
+                  <option value="Kyoto">Kyoto — Nakagyo Ward</option>
+                  <option value="Remote">Remote Video Consultation</option>
+                </select>
+              </label>
+              <label class="contact-field">
+                <span>Subject</span>
+                <select id="contactTopicSelect" aria-label="Inquiry Subject">
+                  <option value="Private Listening">Private Listening</option>
+                  <option value="Bespoke Finishes">Bespoke Finishes</option>
+                  <option value="Architects & Trade">Architects &amp; Trade</option>
+                  <option value="12-Year Servicing">12-Year Servicing</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="contact-field">
+              <span>Message, Room Size or Preferred Date *</span>
+              <textarea id="contactMessage" rows="4" placeholder="Tell us about your space, listening preferences, or serial number..." required></textarea>
+            </label>
+
+            <button class="btn btn-terracotta" type="submit" style="width: 100%;">Send Atelier Inquiry</button>
+          </form>
+
+          <div class="contact-success-card" id="contactSuccessCard" hidden aria-live="polite">
+            <span class="font-mono" style="color: var(--accent-terracotta);">DISPATCH RECEIVED</span>
+            <h3>Your note is on the studio bench.</h3>
+            <p id="contactSuccessSummary">Our team will reply within 24 hours.</p>
+            <button class="btn btn-outline" id="contactResetBtn" type="button">Send Another Message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 4: Specialist Client, Trade & Service Directory (Photo Band)
+         ================================================================== -->
+    <section class="band-dark band-pad contact-directory-band" id="sec-directory" data-contact-section="sec-directory">
+      <div class="container" style="position: relative; z-index: 2;">
+        <span class="eyebrow" style="color: #ebbd83; margin-bottom: 0.85rem;">Direct Channels</span>
+        <h2 class="section-title reveal-up">Dedicated desks for <em>every</em> need.</h2>
+
+        <div class="grid-3 reveal-stagger" style="margin-top: 2.5rem;">
+          <article class="info-card hover-photo-card" style="--card-bg: url('contact-dir-concierge.jpg');">
+            <span class="font-mono hover-card__tag">01 / CLIENT CONCIERGE</span>
+            <h3 class="info-card__title">Orders &amp; White-Glove Courier</h3>
+            <p class="info-card__copy">Finish guidance, insulated crating schedules, and room placement checks before your instrument leaves Copenhagen.</p>
+            <a class="contact-desk-link" href="mailto:concierge@haldenstudio.com">concierge@haldenstudio.com</a>
+          </article>
+          <article class="info-card hover-photo-card" style="--card-bg: url('contact-dir-trade.jpg');">
+            <span class="font-mono hover-card__tag">02 / ARCHITECTS &amp; TRADE</span>
+            <h3 class="info-card__title">Spec Books &amp; CAD Blocks</h3>
+            <p class="info-card__copy">Request STEP/glTF architectural models, travertine acoustic absorption sheets, and custom anodized batch quotes.</p>
+            <a class="contact-desk-link" href="mailto:trade@haldenstudio.com">trade@haldenstudio.com</a>
+          </article>
+          <article class="info-card hover-photo-card" style="--card-bg: url('contact-dir-service.jpg');">
+            <span class="font-mono hover-card__tag">03 / SERVICE &amp; SPARES</span>
+            <h3 class="info-card__title">12-Year Modular Lab</h3>
+            <p class="info-card__copy">Every amplifier blade, woofer surround, and wool baffle is stocked by serial number for ten-minute swap-in maintenance.</p>
+            <a class="contact-desk-link" href="mailto:service@haldenstudio.com">service@haldenstudio.com</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 5: Practical FAQ Accordion & Response SLA (Sage Band)
+         ================================================================== -->
+    <section class="charter-section" id="sec-faq" data-contact-section="sec-faq">
+      <div class="container contact-faq-grid">
+        <div class="reveal-up">
+          <span class="eyebrow" style="color: rgba(242, 236, 226, 0.8);">Common Questions</span>
+          <h2 class="charter-title" style="margin-bottom: 1.5rem;">Before you <em>visit</em> or order.</h2>
+
+          <div class="faq-list" id="contactFaqList">
+            <div class="faq-item is-open">
+              <button class="faq-trigger" type="button" aria-expanded="true"><span>How far ahead should I book a private listening salon?</span><span class="faq-icon">+</span></button>
+              <div class="faq-panel"><p>Most Tuesday–Saturday windows open 48 hours ahead. Weekend slots in Copenhagen and Kyoto fill roughly one week out, so leave two preferred dates in your note.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false"><span>Do instruments ship wired for North American or Japanese voltage?</span><span class="faq-icon">+</span></button>
+              <div class="faq-panel"><p>Yes. Every Class-AB toroidal power stage includes multi-tap 100V / 120V / 230V compliance configured at our bench according to your destination postcode.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false"><span>Can interior architects request CAD files and finish samples?</span><span class="faq-icon">+</span></button>
+              <div class="faq-panel"><p>Trade partners receive clean 3D STEP/glTF geometry plus physical sample kits of brushed aluminum, travertine, and C360 brass dispatched within 48 hours.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-trigger" type="button" aria-expanded="false"><span>How does the 12-year modular servicing charter work?</span><span class="faq-icon">+</span></button>
+              <div class="faq-panel"><p>Simply share the brass serial plate stamped underneath your unit. We either ship a pre-calibrated module with hex key or service it directly in Copenhagen or Kyoto.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="charter-metrics reveal-up">
+          <div class="charter-metric"><div class="charter-metric__val">&lt; 24 hrs</div><div class="charter-metric__label">DIRECT ENGINEER REPLY</div></div>
+          <div class="charter-metric"><div class="charter-metric__val">2 Cities</div><div class="charter-metric__label">COPENHAGEN &amp; KYOTO SALONS</div></div>
+          <div class="charter-metric"><div class="charter-metric__val">12 yrs</div><div class="charter-metric__label">SPARE MODULE CHARTER</div></div>
+          <div class="charter-metric"><div class="charter-metric__val">48 hrs</div><div class="charter-metric__label">TRADE KIT DISPATCH</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Footer & Overlays -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div><a href="index.html" class="footer-brand"><img class="footer-brand__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="46" height="46"><span>Halden<span style="color: var(--accent-terracotta);">.</span></span></a><p class="footer-copy">Architectural sound instruments and tactile objects crafted between Refshaleøen, Copenhagen and Nakagyo Ward, Kyoto.</p></div>
+        <div class="footer-col"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Studio</a></li><li><a href="engineering.html">Engineering</a></li><li><a href="collection.html">Collection</a></li></ul></div>
+        <div class="footer-col"><h4>Explore</h4><ul><li><a href="lookbook.html">Lookbook</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html#sec-salons">Listening Rooms</a></li><li><a href="collection.html">3D Configurator</a></li></ul></div>
+        <div class="footer-col"><h4>Studio Dispatch</h4><p style="font-size: 0.86rem; color: var(--ink-on-dark-soft);">Use code <strong>HALDEN10</strong> at checkout.</p><form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="you@studio.com" aria-label="Email address" required><button type="submit">JOIN</button></form></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 HALDEN STUDIO APS — ALL RIGHTS RESERVED</span></div>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="drawer-head"><h2>Your Bag</h2><button class="close-btn" id="cartCloseBtn" type="button">&times;</button></div>
+    <div class="shipping-meter"><div class="shipping-meter__text" id="shippingText">Add $500 more for complimentary white-glove courier</div><div class="shipping-meter__track"><div class="shipping-meter__fill" id="shippingFill"></div></div></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <form class="promo-row" id="promoForm"><input type="text" id="promoInput" placeholder="Promo code (try HALDEN10)"><button type="submit">Apply</button></form>
+      <div class="cart-summary-line"><span>Subtotal</span><span id="cartSubtotal">$0</span></div>
+      <div class="cart-summary-line" id="discountRow" style="display: none; color: var(--accent-terracotta);"><span>Studio Privilege (10%)</span><span id="cartDiscount">-$0</span></div>
+      <div class="cart-summary-line cart-summary-line--total"><span>Estimated Total</span><span id="cartTotal">$0</span></div>
+      <button class="btn btn-primary" id="checkoutOpenBtn" type="button" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  </aside>
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="product-modal__grid"><div class="product-modal__media"><img id="modalImg" src="" alt=""></div><div class="product-modal__body"><div><div class="modal-top-bar"><span class="eyebrow" id="modalCategory">Acoustics</span><button class="close-btn" id="modalCloseBtn" type="button">&times;</button></div><h2 class="product-modal__title" id="modalTitle" style="margin-top: 1rem;">Product</h2><div class="product-modal__price" id="modalPrice" style="margin-top: 0.4rem;">$0</div><p class="product-modal__desc" id="modalDesc" style="margin-top: 1rem;"></p><div style="margin-top: 1.25rem;"><span class="font-mono" style="color: var(--ink-muted);">Finish: <strong id="modalFinishLabel"></strong></span><div class="swatch-row" id="modalSwatches" style="margin-top: 0.6rem;"></div></div></div><div class="spec-table" id="modalSpecs"></div><button class="btn btn-primary" id="modalAddBtn" type="button" style="width: 100%;">Add to Bag</button></div></div>
+  </div>
+  <div class="modal checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout" aria-hidden="true">
+    <div class="modal-top-bar"><span class="eyebrow">Atelier Checkout</span><button class="close-btn" id="checkoutCloseBtn" type="button">&times;</button></div>
+    <div class="checkout-steps" id="checkoutSteps"><span class="is-current" data-step="1">01. Client Details</span><span data-step="2">02. Courier &amp; Payment</span><span data-step="3">03. Confirmation</span></div>
+    <div id="checkoutBody"></div>
+  </div>
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-input-wrap"><input type="search" id="searchInput" placeholder="Search speakers, brass lamps, travertine..." aria-label="Search catalog"><button class="close-btn" id="searchCloseBtn" type="button">&times;</button></div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div style="display: flex; justify-content: space-between; align-items: center;"><span class="brand-mark" style="color: var(--ink-on-dark);"><img class="brand-mark__logo" src="halden-logo.png" alt="Halden Studio Emblem" width="34" height="34" style="background: var(--bg-paper);"><span>Halden<span class="brand-mark__dot"></span></span></span><button class="close-btn" id="mobileCloseBtn" type="button" style="border-color: var(--line-on-dark); color: var(--ink-on-dark);">&times;</button></div>
+    <nav class="mobile-drawer__links" aria-label="Mobile navigation"><a href="index.html" class="mobile-link">Home</a><a href="about.html" class="mobile-link">About</a><a href="engineering.html" class="mobile-link">Engineering</a><a href="collection.html" class="mobile-link">Collection</a><a href="lookbook.html" class="mobile-link">Lookbook</a><a href="contact.html" class="mobile-link">Contact</a></nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast__dot"></span><span id="toastText">Confirmed</span></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="contact.js"></script>
+  <script defer src="theme.js"></script>
+</body>
+</html>
