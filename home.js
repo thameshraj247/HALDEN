@@ -1877,7 +1877,7 @@ function applyDock(immediate) {
   // Only the 3D speaker travels and recenters smoothly onto the Section 2 gallery pedestal
   var isNarrowHero = window.innerWidth < 960;
   speakerStage.position.x = (isNarrowHero ? 0 : -0.24) * (1 - ex);
-  var baseHeroY = isNarrowHero && document.documentElement.getAttribute("data-theme") === "dark" ? -0.44 : (isNarrowHero ? -0.14 : -0.06);
+  var baseHeroY = isNarrowHero ? -0.02 : -0.06;
   speakerStage.position.y = baseHeroY + (-0.16 - baseHeroY) * ey;
   if (spotSlot) {
     spotSlot.classList.toggle("is-occupied", p > 0.72);
@@ -2843,7 +2843,7 @@ function initHeroHangingLamp() {
     new MutationObserver(syncHangingVisibility).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 
-  var stageSlot = document.querySelector(".hero-stage-slot");
+  var copyEl = document.querySelector(".hero__copy");
   function resizeLamp() {
     var r = heroSection.getBoundingClientRect();
     if (!r.width || !r.height) return;
@@ -2873,26 +2873,26 @@ function initHeroHangingLamp() {
         if (lampDrop.done) applySingleLampDrop(lamp, lamp.targetRopeLen);
       });
     } else {
-      // Mobile / Tablet: hang all 4 scaled lights cleanly from top border down just above the M-01 stage
-      var slotTopFrac = 0.50;
-      if (stageSlot) {
-        var sr = stageSlot.getBoundingClientRect();
-        slotTopFrac = Math.max(0.28, Math.min(0.68, (sr.top - r.top) / r.height));
+      // Mobile / Tablet: hang all 4 lights from top edge cleanly ABOVE the hero headline ("Tactile sound...")
+      var copyTopFrac = 0.22;
+      if (copyEl) {
+        var cr = copyEl.getBoundingClientRect();
+        copyTopFrac = Math.max(0.14, Math.min(0.38, (cr.top - r.top) / r.height));
       }
-      var slotTopWorldY = halfH * (1 - 2 * slotTopFrac);
-      var dropToStage = Math.max(0.95, anchorY - slotTopWorldY);
+      var copyTopWorldY = halfH * (1 - 2 * copyTopFrac);
       var isPhone = r.width < 560;
-      var xOffsets = isPhone ? [-0.60, -0.20, 0.20, 0.60] : [-0.54, -0.18, 0.18, 0.54];
-      var spreadW = Math.min(halfW * 0.80, isPhone ? 1.55 : 2.35);
-      var lenStaggers = isPhone ? [0.12, 0.30, 0.16, 0.32] : [-0.14, 0.08, -0.08, 0.14];
-      var scales = isPhone ? [0.40, 0.48, 0.42, 0.50] : [0.54, 0.64, 0.56, 0.68];
+      var maxShadeDrop = Math.max(0.45, anchorY - copyTopWorldY - (isPhone ? 0.36 : 0.48));
+      var xOffsets = [-0.62, -0.21, 0.21, 0.62];
+      var spreadW = Math.min(halfW * 0.82, isPhone ? 1.45 : 2.35);
+      var lenOffsets = isPhone ? [-0.26, -0.02, -0.20, 0.02] : [-0.30, -0.02, -0.22, 0.04];
+      var scales = isPhone ? [0.36, 0.43, 0.38, 0.45] : [0.48, 0.56, 0.50, 0.58];
 
       lamps.forEach(function (lamp, idx) {
         lamp.pivot.position.set(xOffsets[idx] * spreadW, anchorY, -idx * 0.06);
-        lamp.targetRopeLen = dropToStage + lenStaggers[idx];
+        lamp.targetRopeLen = Math.max(0.28, maxShadeDrop + lenOffsets[idx]);
         lamp.headScale = scales[idx];
         lamp.head.scale.setScalar(scales[idx]);
-        lamp.ropeMesh.scale.x = lamp.ropeMesh.scale.z = isPhone ? 0.68 : 0.78;
+        lamp.ropeMesh.scale.x = lamp.ropeMesh.scale.z = isPhone ? 0.62 : 0.74;
         if (lampDrop.done) applySingleLampDrop(lamp, lamp.targetRopeLen);
       });
     }
