@@ -1903,10 +1903,10 @@ function applyDock(immediate) {
     heroCallouts.style.pointerEvents = (calloutAlpha * introCalloutFade) < 0.08 ? "none" : "";
   }
   if (spotlightCopy) {
-    var spotAlpha = smoothstepRange(p, 0.16, 0.56);
+    var spotAlpha = isNarrowHero ? 1 : Math.max(0.18, smoothstepRange(p, 0.04, 0.28));
     spotlightCopy.style.opacity = spotAlpha.toFixed(3);
-    spotlightCopy.style.transform = "translate3d(0, " + (20 * (1 - spotAlpha)).toFixed(1) + "px, 0)";
-    spotlightCopy.style.pointerEvents = spotAlpha < 0.08 ? "none" : "";
+    spotlightCopy.style.transform = "translate3d(0, " + (14 * (1 - spotAlpha)).toFixed(1) + "px, 0)";
+    spotlightCopy.style.pointerEvents = "";
   }
 
   st.scrollDockYaw = ex * 0.56;

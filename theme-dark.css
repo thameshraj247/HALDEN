@@ -1411,6 +1411,23 @@ html, body {
 }
 
 @media (max-width: 960px) {
+  .mobile-menu-btn {
+    order: 10;
+  }
+  .mobile-drawer {
+    justify-content: flex-start !important;
+    gap: 1.5rem !important;
+    padding-top: 1.35rem !important;
+  }
+  .mobile-drawer__links {
+    margin-top: 1.15rem !important;
+    gap: 0.55rem !important;
+  }
+  .mobile-drawer__links a {
+    font-size: clamp(1.38rem, 5.2vw, 1.78rem) !important;
+    line-height: 1.16 !important;
+    padding-block: 0.22rem !important;
+  }
   .about-cta__actions,
   .home-cta__actions,
   .about-cta-card .about-cta__actions {
@@ -1609,16 +1626,28 @@ html, body {
   }
   .page-hero__stage,
   .page-hero__stage--dark,
-  .page-hero__stage--eng,
   .page-hero__stage--diorama,
   .page-hero__stage--hero-match {
     height: clamp(310px, 48svh, 395px) !important;
     min-height: 295px;
     max-width: 100%;
   }
+  .page-hero__stage--eng {
+    height: auto !important;
+    min-height: 365px !important;
+    max-width: 100%;
+  }
+  .eng-canvas-wrap {
+    height: 270px !important;
+    min-height: 270px !important;
+  }
+  .page-hero__stage--eng .eng-controls-box {
+    padding: 0.72rem 0.9rem 0.9rem !important;
+  }
   .about-hero__stage,
   .ab-stage {
-    min-height: 310px;
+    height: 350px !important;
+    min-height: 350px !important;
   }
   .stage-hud {
     gap: 0.32rem;

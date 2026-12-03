@@ -860,7 +860,7 @@
 
     function resize() {
       var w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
-      renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.z = Math.max(7.9, 13.6 / Math.max(0.75, camera.aspect)); camera.updateProjectionMatrix(); renderer.render(scene, camera);
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.position.z = Math.max(7.9, 10.2 / Math.max(0.76, camera.aspect)); camera.updateProjectionMatrix(); renderer.render(scene, camera);
     }
     resize(); if ("ResizeObserver" in window) new ResizeObserver(resize).observe(stage); else window.addEventListener("resize", resize);
     var visible = true; if ("IntersectionObserver" in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(stage);
